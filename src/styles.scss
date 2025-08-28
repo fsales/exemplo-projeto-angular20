@@ -1,39 +1,142 @@
-
-// Include theming for Angular Material with `mat.theme()`.
-// This Sass mixin will define CSS variables that are used for styling Angular Material
-// components according to the Material 3 design spec.
-// Learn more about theming and how to use it for your application's
-// custom components at https://material.angular.dev/guide/theming
 @use '@angular/material' as mat;
+@use 'sass:map' as map;
 
-html {
+// ==================================================
+// styles.scss — configuração de tema (Angular Material v20)
+// Melhores práticas SCSS: seções claras, comentários em PT-BR,
+// e configuração sobrescrevível via `!default`.
+// ==================================================
+
+// Mapa de temas: fonte única de verdade. Marcado com `!default`
+// para permitir que outros arquivos sobrescrevam sem editar este arquivo.
+$themes: (
+  light: (
+    type: light,
+    primary: mat.$blue-palette,
+    tertiary: mat.$blue-palette,
+    density: 0,
+  ),
+  dark: (
+    type: dark,
+    primary: mat.$blue-palette,
+    tertiary: mat.$blue-palette,
+    density: -1,
+  ),
+ ) !default;
+// ------------------
+// Helpers / mixins
+// ------------------
+
+// Gera as CSS system variables (tipografia, density e variáveis de cor)
+// para um escopo. Não altera componentes — apenas cria as variáveis.
+@mixin theme-system($type, $primary, $tertiary, $density) {
   @include mat.theme((
     color: (
-      primary: mat.$cyan-palette,
-      tertiary: mat.$orange-palette,
+      primary: $primary,
+      tertiary: $tertiary,
+      theme-type: $type,
     ),
+    // Tipografia e density do Material (padrão do projeto)
     typography: Roboto,
-    density: 0,
+    density: $density,
   ));
 }
 
-body {
-  // Default the application to a light color theme. This can be changed to
-  // `dark` to enable the dark color theme, or to `light dark` to defer to the
-  // user's system settings.
-  color-scheme: light;
+// Aplica um escopo de tema completo.
+// - define `color-scheme` (útil para controles nativos/scrollbars)
+// - aplica as system variables via `theme-system`
+// - inclui as cores dos componentes com `mat.all-component-colors`
+@mixin apply-theme-scope($theme, $type, $primary, $tertiary, $density: 0) {
+  @if $type == dark {
+    color-scheme: dark;
+  } @else {
+    color-scheme: light;
+  }
 
-  // Set a default background, font and text colors for the application using
-  // Angular Material's system-level CSS variables. Learn more about these
-  // variables at https://material.angular.dev/guide/system-variables
-  background-color: var(--mat-sys-surface);
+  @include theme-system($type, $primary, $tertiary, $density);
+  @include mat.all-component-colors($theme);
+}
+
+// --------------------------------------------------
+// Geração de objetos de tema a partir do mapa $themes
+// --------------------------------------------------
+// Geramos os objetos esperados pelo helpers do Angular Material
+// (mat.define-theme -> objeto usado por mat.all-component-colors/themes).
+$theme-objects: ();
+@each $name, $cfg in $themes {
+  $theme-obj: mat.define-theme((
+    color: (
+      theme-type: map.get($cfg, type),
+      primary: map.get($cfg, primary),
+      tertiary: map.get($cfg, tertiary),
+    ),
+  ));
+
+  $theme-objects: map.merge($theme-objects, ($name: $theme-obj)) !global;
+}
+
+// Variáveis de conveniência (compatibilidade e legibilidade)
+// Compatibilidade com API de módulos do Sass
+$light-theme: map.get($theme-objects, light);
+$dark-theme: map.get($theme-objects, dark);
+
+// Gera classes/variáveis de componentes (escopo global) para ambos os temas
+@include mat.all-component-themes($theme-objects);
+
+// --------------------------------------------------
+// Fallback: aplicar o tema `light` no :root apenas para
+// gerar as system CSS variables (tipografia, density, cores).
+// Não incluímos `mat.all-component-colors` aqui para evitar
+// regras globais de componentes sendo duplicadas ou sobrescritas.
+// --------------------------------------------------
+$light-cfg: map.get($themes, light);
+:root {
+  @include theme-system(
+    map.get($light-cfg, type),
+    map.get($light-cfg, primary),
+    map.get($light-cfg, tertiary),
+    map.get($light-cfg, density)
+  );
+}
+
+/* --------------------------------------------------
+   Estilos padrão do app (usa as CSS variables do Material)
+   - serve como fallback visual antes de um escopo de tema ser aplicado
+   - recomenda-se manter essas regras no topo do CSS global
+   -------------------------------------------------- */
+html, body {
+  height: 100%;
+}
+/* Body styles moved after theme scopes to ensure correct cascade */
+
+// --------------------------------------------------
+// Aplica cada escopo de tema conforme o mapa $themes
+// O loop evita duplicação e mantém configuração em um único lugar.
+// --------------------------------------------------
+@each $name, $cfg in $themes {
+  $theme-object: map.get($theme-objects, $name);
+  $primary: map.get($cfg, primary);
+  $tertiary: map.get($cfg, tertiary);
+  $density: map.get($cfg, density);
+
+  .#{$name}-theme {
+    @include apply-theme-scope($theme-object, $name, $primary, $tertiary, $density);
+  }
+}
+
+/* --------------------------------------------------
+   Garantir que o body use as system variables do Material
+   por ordem de cascata (sem !important). Colocado após
+   a geração dos escopos de tema para prevalecer.
+   -------------------------------------------------- */
+body {
+  //color-scheme: light;
+ // background-color: var(--mat-sys-surface);
   color: var(--mat-sys-on-surface);
   font: var(--mat-sys-body-medium);
-
-  // Reset the user agent margin.
-  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  margin: 0; // reset do browser
 }
-/* You can add global styles to this file, and also import other style files */
 
-html, body { height: 100%; }
-body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+

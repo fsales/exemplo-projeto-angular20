@@ -1,3 +1,17 @@
+<div>
+  <!-- Teste 1: Toolbar com color="primary" -->
+  <mat-toolbar color="primary">
+    <mat-toolbar-row>
+      <span>Row 1 - color="primary"</span>
+      <span class="spacer"></span>
+      <button mat-icon-button aria-label="Toggle theme" (click)="toggleTheme()">
+        <mat-icon>dark_mode</mat-icon>
+      </button>
+    </mat-toolbar-row>
+  </mat-toolbar>
+</div>
+
+
 <button matButton [matMenuTriggerFor]="animals">Animal index</button>
 <!-- #docregion sub-menu -->
 <mat-menu #animals="matMenu">
