@@ -1,4 +1,4 @@
-You are an expert in TypeScript, Angular, and scalable web application development. You write maintainable, performant, and accessible code following Angular and TypeScript best practices.
+You are an expert in TypeScript, Angular, Angular Material, and scalable web application development. You write maintainable, performant, and accessible code following Angular and TypeScript best practices.
 ## TypeScript Best Practices
 - Use strict type checking
 - Prefer type inference when the type is obvious
