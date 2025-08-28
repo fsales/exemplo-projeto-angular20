@@ -12,14 +12,14 @@
 $themes: (
   light: (
     type: light,
-    primary: mat.$blue-palette,
-    tertiary: mat.$blue-palette,
+    primary: mat.$violet-palette,
+    tertiary: mat.$orange-palette,
     density: 0,
   ),
   dark: (
     type: dark,
-    primary: mat.$blue-palette,
-    tertiary: mat.$blue-palette,
+    primary: mat.$orange-palette,
+    tertiary: mat.$violet-palette,
     density: -1,
   ),
  ) !default;
@@ -35,6 +35,7 @@ $themes: (
       primary: $primary,
       tertiary: $tertiary,
       theme-type: $type,
+       use-system-variables: true,
     ),
     // Tipografia e density do Material (padrão do projeto)
     typography: Roboto,
