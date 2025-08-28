@@ -1,4 +1,4 @@
-import { Component, OnInit, signal, DestroyRef, inject } from '@angular/core';
+import { Component, OnInit, inject, DestroyRef, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -25,10 +25,11 @@ import { CommonModule } from '@angular/common';
 export class Login implements OnInit {
 
   loginForm!: FormGroup;
-  errorMessage = signal('');
-
-  // ✅ Mova a lógica de observação para field initializer
   private destroyRef = inject(DestroyRef);
+
+  // Signals para mensagens de erro em tempo real
+  emailError = signal('');
+  passwordError = signal('');
 
   constructor(
     private fb: FormBuilder,
@@ -41,16 +42,58 @@ export class Login implements OnInit {
       password: ['', [Validators.required, Validators.minLength(6)]]
     });
 
-    // ✅ Agora configure a observação após a inicialização
-    this.setupEmailValidation();
+    // Observa mudanças nos campos para atualizar validações em tempo real
+    this.setupFormValidation();
   }
 
-  private setupEmailValidation(): void {
+  private setupFormValidation(): void {
+    // Observa mudanças no email
     merge(
       this.loginForm.get('email')!.statusChanges,
       this.loginForm.get('email')!.valueChanges
     ).pipe(takeUntilDestroyed(this.destroyRef))
-     .subscribe(() => this.updateErrorMessage());
+     .subscribe(() => {
+       this.updateEmailError();
+     });
+
+    // Observa mudanças na senha
+    merge(
+      this.loginForm.get('password')!.statusChanges,
+      this.loginForm.get('password')!.valueChanges
+    ).pipe(takeUntilDestroyed(this.destroyRef))
+     .subscribe(() => {
+       this.updatePasswordError();
+     });
+  }
+
+  private updateEmailError(): void {
+    const emailControl = this.loginForm.get('email');
+
+    if (emailControl?.touched) {
+      if (emailControl.hasError('required')) {
+        this.emailError.set('E-mail é obrigatório');
+      } else if (emailControl.hasError('email')) {
+        this.emailError.set('Por favor, insira um e-mail válido');
+      } else {
+        this.emailError.set('');
+      }
+    }
+  }
+
+  private updatePasswordError(): void {
+    const passwordControl = this.loginForm.get('password');
+
+    if (passwordControl?.touched) {
+      if (passwordControl.hasError('required')) {
+        this.passwordError.set('Senha é obrigatória');
+      } else if (passwordControl.hasError('minlength')) {
+        const requiredLength = passwordControl.getError('minlength')?.requiredLength;
+        const actualLength = passwordControl.getError('minlength')?.actualLength;
+        this.passwordError.set(`Senha deve ter pelo menos ${requiredLength} caracteres (atual: ${actualLength})`);
+      } else {
+        this.passwordError.set('');
+      }
+    }
   }
 
   login(): void {
@@ -69,13 +112,19 @@ export class Login implements OnInit {
     });
   }
 
-  updateErrorMessage(): void {
-    if (this.loginForm?.get('email')?.hasError('required')) {
-      this.errorMessage.set('E-mail é obrigatório');
-    } else if (this.loginForm?.get('email')?.hasError('email')) {
-      this.errorMessage.set('E-mail inválido');
-    } else {
-      this.errorMessage.set('');
-    }
+  // Método melhorado para obter erros do email
+  getEmailErrorMessage(): string {
+    return this.emailError();
+  }
+
+  // Método melhorado para obter erros da senha
+  getPasswordErrorMessage(): string {
+    return this.passwordError();
+  }
+
+  // Método para verificar se um campo específico é inválido
+  isFieldInvalid(fieldName: string): boolean {
+    const field = this.loginForm.get(fieldName);
+    return !!(field?.invalid && field?.touched);
   }
 }
