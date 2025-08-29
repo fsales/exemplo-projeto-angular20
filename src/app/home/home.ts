@@ -10,6 +10,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatCardModule } from '@angular/material/card';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatChipsModule } from '@angular/material/chips';
 import { provideNativeDateAdapter } from '@angular/material/core';
 
 @Component({
@@ -25,6 +26,7 @@ import { provideNativeDateAdapter } from '@angular/material/core';
     MatCardModule,
     MatSidenavModule,
     MatDatepickerModule,
+    MatChipsModule,
   ],
   providers: [
     provideNativeDateAdapter()

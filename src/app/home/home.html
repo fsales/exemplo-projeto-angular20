@@ -27,8 +27,8 @@
 
 <mat-drawer-container class="h-[calc(100vh-64px)] relative" autosize>
   <mat-drawer #drawer class="w-80 p-0" mode="over">
-    <!-- Header do drawer mantendo as classes do Material -->
-    <div class="p-6 flex items-center gap-4 drawer-header rounded-t-2xl">
+    <!-- Header do drawer alinhado com o toolbar - sem cantos arredondados -->
+    <div class="p-6 flex items-center gap-4 drawer-header">
       <div class="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center">
         <mat-icon class="text-2xl text-white">palette</mat-icon>
       </div>
@@ -50,9 +50,8 @@
         </p>
 
         <div class="flex flex-col gap-3 mb-6">
-          <button mat-stroked-button
-                  class="theme-option"
-                  [class.active]="currentTheme() === 'light'"
+          <button mat-flat-button
+                  [color]="currentTheme() === 'light' ? 'primary' : undefined"
                   (click)="onThemeChange('light')">
             <div class="flex items-center gap-3">
               <mat-icon>light_mode</mat-icon>
@@ -60,9 +59,8 @@
             </div>
           </button>
 
-          <button mat-stroked-button
-                  class="theme-option"
-                  [class.active]="currentTheme() === 'dark'"
+          <button mat-flat-button
+                  [color]="currentTheme() === 'dark' ? 'primary' : undefined"
                   (click)="onThemeChange('dark')">
             <div class="flex items-center gap-3">
               <mat-icon>dark_mode</mat-icon>
@@ -70,9 +68,8 @@
             </div>
           </button>
 
-          <button mat-stroked-button
-                  class="theme-option"
-                  [class.active]="isAutoTheme()"
+          <button mat-flat-button
+                  [color]="isAutoTheme() ? 'primary' : undefined"
                   (click)="onThemeChange('auto')">
             <div class="flex items-center gap-3">
               <mat-icon>brightness_auto</mat-icon>
@@ -136,21 +133,13 @@
               <h3 class="font-semibold text-base sm:text-lg m-0">Características</h3>
             </div>
 
-            <!-- Info chips usando apenas Tailwind para layout -->
-            <div class="flex flex-wrap gap-4 sm:gap-6">
-              <span class="info-chip px-4 py-2 sm:px-5 sm:py-3 rounded-full text-xs sm:text-sm font-medium">
-                🐕 Porte Pequeno
-              </span>
-              <span class="info-chip px-4 py-2 sm:px-5 sm:py-3 rounded-full text-xs sm:text-sm font-medium">
-                🧠 Inteligente
-              </span>
-              <span class="info-chip px-4 py-2 sm:px-5 sm:py-3 rounded-full text-xs sm:text-sm font-medium">
-                ⚡ Ativo
-              </span>
-              <span class="info-chip px-4 py-2 sm:px-5 sm:py-3 rounded-full text-xs sm:text-sm font-medium">
-                🇯🇵 Japonês
-              </span>
-            </div>
+            <!-- Info chips usando Mat-Chip nativo do Angular Material -->
+            <mat-chip-set>
+              <mat-chip>🐕 Porte Pequeno</mat-chip>
+              <mat-chip>🧠 Inteligente</mat-chip>
+              <mat-chip>⚡ Ativo</mat-chip>
+              <mat-chip>🇯🇵 Japonês</mat-chip>
+            </mat-chip-set>
           </div>
         </mat-card-content>
 

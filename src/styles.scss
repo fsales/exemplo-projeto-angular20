@@ -170,25 +170,38 @@ body {
   }
 }
 
+// Toolbar com cor primária - fundo diferenciado
+.mat-toolbar {
+  background-color: var(--mat-sys-primary) !important;
+  color: var(--mat-sys-on-primary) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  backdrop-filter: blur(10px);
+
+  // Garante que textos e ícones fiquem visíveis sobre fundo primário
+  .mat-toolbar-row {
+    color: var(--mat-sys-on-primary);
+  }
+
+  .mat-icon, span {
+    color: var(--mat-sys-on-primary) !important;
+  }
+
+  .mat-icon-button {
+    color: var(--mat-sys-on-primary) !important;
+
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+      transform: scale(1.05);
+    }
+  }
+}
+
 // Avatar moderno - reutilizável
 .modern-avatar {
   background: linear-gradient(135deg,
     var(--mat-sys-tertiary) 0%,
     var(--mat-sys-tertiary-container) 100%);
   color: var(--mat-sys-on-tertiary);
-}
-
-// Chips informativos - reutilizáveis
-.info-chip {
-  background-color: var(--mat-sys-secondary-container);
-  color: var(--mat-sys-on-secondary-container);
-  border: 1px solid var(--mat-sys-outline-variant);
-
-  &:hover {
-    background-color: var(--mat-sys-tertiary-container);
-    color: var(--mat-sys-on-tertiary-container);
-    transform: scale(1.05);
-  }
 }
 
 // Cards de demonstração de tema - reutilizáveis
@@ -237,15 +250,6 @@ body {
     height: 100%;
     background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
     animation: shimmer 3s infinite;
-  }
-}
-
-// Botões de opção de tema - reutilizáveis
-.theme-option {
-  &.active {
-    background-color: var(--mat-sys-primary-container);
-    color: var(--mat-sys-on-primary-container);
-    border-color: var(--mat-sys-primary);
   }
 }
 
