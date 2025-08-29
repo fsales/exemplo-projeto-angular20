@@ -28,7 +28,7 @@ export class Login implements OnInit {
 
   loginForm!: FormGroup;
   private destroyRef = inject(DestroyRef);
-  
+
   // Controle de visibilidade da senha
   hidePassword = true;
 
