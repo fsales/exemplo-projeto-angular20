@@ -49,37 +49,25 @@
           Personalize a aparência da aplicação:
         </p>
 
+        <!-- Botões de tema usando native control flow -->
         <div class="flex flex-col gap-3 mb-6">
-          <button mat-flat-button
-                  [color]="currentTheme() === 'light' ? 'primary' : undefined"
-                  (click)="onThemeChange('light')">
-            <div class="flex items-center gap-3">
-              <mat-icon>light_mode</mat-icon>
-              <span>Tema Claro</span>
-            </div>
-          </button>
-
-          <button mat-flat-button
-                  [color]="currentTheme() === 'dark' ? 'primary' : undefined"
-                  (click)="onThemeChange('dark')">
-            <div class="flex items-center gap-3">
-              <mat-icon>dark_mode</mat-icon>
-              <span>Tema Escuro</span>
-            </div>
-          </button>
-
-          <button mat-flat-button
-                  [color]="isAutoTheme() ? 'primary' : undefined"
-                  (click)="onThemeChange('auto')">
-            <div class="flex items-center gap-3">
-              <mat-icon>brightness_auto</mat-icon>
-              <span>Automático</span>
-            </div>
-          </button>
+          @for (theme of themeOptions; track theme.key) {
+            <button mat-flat-button
+                    [color]="isThemeActive(theme.key) ? 'primary' : undefined"
+                    (click)="onThemeChange(theme.key)">
+              <div class="flex items-center gap-3">
+                <mat-icon>{{ theme.icon }}</mat-icon>
+                <div class="text-left">
+                  <span>{{ theme.label }}</span>
+                  <div class="text-xs opacity-70">{{ theme.description }}</div>
+                </div>
+              </div>
+            </button>
+          }
         </div>
       </div>
 
-      @if (showFiller) {
+      @if (showFiller()) {
         <div class="space-y-4 extra-content p-4 rounded-2xl border">
           <div class="flex items-center gap-3">
             <mat-icon>rocket_launch</mat-icon>
@@ -99,9 +87,9 @@
       <button mat-raised-button
               color="primary"
               class="w-full"
-              (click)="showFiller = !showFiller">
-        <mat-icon>{{ showFiller ? 'expand_less' : 'expand_more' }}</mat-icon>
-        {{ showFiller ? 'Ocultar' : 'Mostrar' }} Recursos
+              (click)="onFillerToggle()">
+        <mat-icon>{{ showFiller() ? 'expand_less' : 'expand_more' }}</mat-icon>
+        {{ showFiller() ? 'Ocultar' : 'Mostrar' }} Recursos
       </button>
     </div>
   </mat-drawer>

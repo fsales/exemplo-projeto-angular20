@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, DestroyRef, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, DestroyRef, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -12,6 +12,7 @@ import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-login',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     MatFormFieldModule,
     MatInputModule,
@@ -24,31 +25,28 @@ import { CommonModule } from '@angular/common';
   templateUrl: './login.html',
   styleUrl: './login.scss'
 })
-export class Login implements OnInit {
+export class Login {
+  private readonly fb = inject(FormBuilder);
+  private readonly router = inject(Router);
+  private readonly destroyRef = inject(DestroyRef);
 
   loginForm!: FormGroup;
-  private destroyRef = inject(DestroyRef);
 
-  // Controle de visibilidade da senha
-  hidePassword = true;
+  // State signals
+  readonly hidePassword = signal(true);
+  readonly emailError = signal('');
+  readonly passwordError = signal('');
 
-  // Signals para mensagens de erro em tempo real
-  emailError = signal('');
-  passwordError = signal('');
+  constructor() {
+    this.initializeForm();
+    this.setupFormValidation();
+  }
 
-  constructor(
-    private fb: FormBuilder,
-    private router: Router
-  ) {}
-
-  ngOnInit(): void {
+  private initializeForm(): void {
     this.loginForm = this.fb.group({
       email: ['', [Validators.required, Validators.email]],
       password: ['', [Validators.required, Validators.minLength(6)]]
     });
-
-    // Observa mudanças nos campos para atualizar validações em tempo real
-    this.setupFormValidation();
   }
 
   private setupFormValidation(): void {
@@ -103,7 +101,6 @@ export class Login implements OnInit {
 
   login(): void {
     if (this.loginForm.valid) {
-      const { email, password } = this.loginForm.value;
       localStorage.setItem('isLoggedIn', 'true');
       this.router.navigate(['/home']);
     } else {
@@ -117,19 +114,20 @@ export class Login implements OnInit {
     });
   }
 
-  // Método melhorado para obter erros do email
   getEmailErrorMessage(): string {
     return this.emailError();
   }
 
-  // Método melhorado para obter erros da senha
   getPasswordErrorMessage(): string {
     return this.passwordError();
   }
 
-  // Método para verificar se um campo específico é inválido
   isFieldInvalid(fieldName: string): boolean {
     const field = this.loginForm.get(fieldName);
     return !!(field?.invalid && field?.touched);
+  }
+
+  togglePasswordVisibility(): void {
+    this.hidePassword.update(value => !value);
   }
 }

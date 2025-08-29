@@ -1,4 +1,4 @@
-import { Component, inject, model, OnInit, computed } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal, inject } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatToolbarModule } from '@angular/material/toolbar';
@@ -13,8 +13,21 @@ import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatChipsModule } from '@angular/material/chips';
 import { provideNativeDateAdapter } from '@angular/material/core';
 
+interface ThemeOption {
+  readonly key: 'light' | 'dark' | 'auto';
+  readonly label: string;
+  readonly icon: string;
+  readonly description: string;
+}
+
+interface DesignMetric {
+  readonly value: string;
+  readonly label: string;
+}
+
 @Component({
   selector: 'app-home',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     MatButtonModule,
     MatFormFieldModule,
@@ -34,16 +47,49 @@ import { provideNativeDateAdapter } from '@angular/material/core';
   templateUrl: './home.html',
   styleUrls: ['./home.scss']
 })
-export class Home implements OnInit {
+export class Home {
   private readonly themeService = inject(ThemeService);
 
-  // Signals computados para reatividade
-  protected currentTheme = this.themeService.currentTheme;
-  protected isDarkTheme = this.themeService.isDarkTheme;
-  protected isAutoTheme = this.themeService.isAutoTheme;
+  // State signals
+  readonly showFiller = signal(false);
 
-  // Ícones dinâmicos baseados no tema
-  protected themeIcon = computed(() => {
+  // Theme options configuration
+  readonly themeOptions: readonly ThemeOption[] = [
+    {
+      key: 'light',
+      label: 'Tema Claro',
+      icon: 'light_mode',
+      description: 'Paleta Azure vibrante',
+    },
+    {
+      key: 'dark',
+      label: 'Tema Escuro',
+      icon: 'dark_mode',
+      description: 'Paleta Violet moderna',
+    },
+    {
+      key: 'auto',
+      label: 'Automático',
+      icon: 'brightness_auto',
+      description: 'Segue o sistema',
+    },
+  ] as const;
+
+  // Design metrics data
+  readonly designMetrics: readonly DesignMetric[] = [
+    { value: '98%', label: 'Acessibilidade' },
+    { value: 'A+', label: 'Performance' },
+    { value: '100%', label: 'Material 3' },
+    { value: '0ms', label: 'Lag' },
+  ] as const;
+
+  // Computed signals for reactive state
+  readonly currentTheme = this.themeService.currentTheme;
+  readonly isDarkTheme = this.themeService.isDarkTheme;
+  readonly isAutoTheme = this.themeService.isAutoTheme;
+
+  // Computed theme icon based on current theme
+  readonly themeIcon = computed(() => {
     const theme = this.currentTheme();
     switch (theme) {
       case 'dark': return 'dark_mode';
@@ -51,18 +97,11 @@ export class Home implements OnInit {
       default: return 'brightness_auto';
     }
   });
-
-  protected showFiller = false;
-  selected = model<Date | null>(new Date());
-
-  ngOnInit(): void {
-    // O serviço já inicializa automaticamente baseado na preferência salva
-    console.log('Tema inicial:', this.currentTheme());
+  // Methods for theme management
+  onThemeChange(theme: 'light' | 'dark' | 'auto'): void {
+    this.themeService.setTheme(theme);
   }
 
-  /**
-   * Alterna entre os temas: light -> dark -> auto -> light...
-   */
   onThemeToggle(): void {
     const current = this.currentTheme();
     if (current === 'light') {
@@ -74,23 +113,27 @@ export class Home implements OnInit {
     }
   }
 
-  /**
-   * Define tema específico via seletor
-   */
-  onThemeChange(theme: 'light' | 'dark' | 'auto'): void {
-    this.themeService.setTheme(theme);
+  onFillerToggle(): void {
+    this.showFiller.update(value => !value);
   }
 
-  /**
-   * Obtém o label do tema atual para exibição
-   */
+  // Template helper methods
+  isThemeActive(themeKey: string): boolean {
+    return this.currentTheme() === themeKey;
+  }
+
   getThemeLabel(): string {
     const theme = this.currentTheme();
-    const labels = {
+    const labels: Record<string, string> = {
       light: 'Claro',
       dark: 'Escuro',
       auto: 'Automático'
     };
     return labels[theme] || 'Automático';
+  }
+
+  getTooltipText(): string {
+    const currentTheme = this.isDarkTheme() ? 'escuro' : 'claro';
+    return `Alternar para tema ${currentTheme === 'escuro' ? 'claro' : 'escuro'}`;
   }
 }
