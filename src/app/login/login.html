@@ -1,11 +1,11 @@
-<!-- Container principal com design responsivo -->
-<div class="min-h-screen flex items-center justify-center p-4 sm:p-6 md:p-8 bg-gradient-to-br">
+<!-- Container principal com design responsivo igual ao home -->
+<div class="min-h-screen p-3 sm:p-4 md:p-6 lg:p-8 max-w-7xl mx-auto flex items-center justify-center bg-gradient-to-br">
   <!-- Card de login centralizado -->
   <mat-card class="modern-card fade-in-up w-full max-w-lg" appearance="outlined">
     <!-- Header do card -->
     <mat-card-header class="text-center">
       <div class="flex flex-col items-center gap-6">
-        <div class="modern-avatar">
+        <div mat-card-avatar class="modern-avatar">
           <mat-icon>account_circle</mat-icon>
         </div>
         <div>
@@ -36,37 +36,45 @@
           <mat-label>Senha</mat-label>
           <mat-icon matPrefix>lock</mat-icon>
           <input matInput
-                 type="password"
+                 [type]="hidePassword ? 'password' : 'text'"
                  formControlName="password"
                  placeholder="Digite sua senha">
-          <mat-icon matSuffix class="cursor-pointer">visibility_off</mat-icon>
+          <mat-icon matSuffix 
+                    class="cursor-pointer" 
+                    (click)="hidePassword = !hidePassword">
+            {{hidePassword ? 'visibility_off' : 'visibility'}}
+          </mat-icon>
           @if (isFieldInvalid('password')) {
             <mat-error>{{getPasswordErrorMessage()}}</mat-error>
           }
         </mat-form-field>
 
-        <!-- Botão de login -->
+        <!-- Botão de login igual ao padrão do home -->
         <button mat-fab
                 extended
                 color="primary"
                 type="submit"
                 [disabled]="loginForm.invalid"
-                class="w-full hover:scale-105 disabled:hover:scale-100">
+                class="w-full">
           <mat-icon>login</mat-icon>
           Entrar
         </button>
       </form>
     </mat-card-content>
 
-    <!-- Footer opcional para links adicionais -->
-    <mat-card-actions class="text-center">
-      <div class="space-y-4">
-        <button mat-button>
+    <!-- Footer com links - mesmo estilo do home -->
+    <mat-card-actions>
+      <div class="flex flex-col gap-4 w-full">
+        <button mat-flat-button
+                color="accent"
+                class="w-full">
+          <mat-icon>help</mat-icon>
           Esqueceu sua senha?
         </button>
-        <div class="text-sm opacity-70">
-          Não tem conta?
-          <button mat-button>
+        
+        <div class="text-center">
+          <span class="text-sm opacity-70">Não tem conta? </span>
+          <button mat-button color="primary">
             Cadastre-se aqui
           </button>
         </div>
