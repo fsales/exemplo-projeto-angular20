@@ -5,25 +5,6 @@
   <span>App Moderno</span>
   <span class="example-spacer"></span>
 
-  <!-- Seletor de tema aprimorado -->
-  <mat-form-field appearance="outline" class="theme-selector">
-    <mat-label>Tema</mat-label>
-    <mat-select [value]="currentTheme()" (selectionChange)="onThemeChange($event.value)">
-      <mat-option value="light">
-        <mat-icon>light_mode</mat-icon>
-        Claro
-      </mat-option>
-      <mat-option value="dark">
-        <mat-icon>dark_mode</mat-icon>
-        Escuro
-      </mat-option>
-      <mat-option value="auto">
-        <mat-icon>brightness_auto</mat-icon>
-        Automático
-      </mat-option>
-    </mat-select>
-  </mat-form-field>
-
   <!-- Botão toggle rápido -->
   <button matIconButton
           class="theme-toggle"
