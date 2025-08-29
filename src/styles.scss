@@ -289,6 +289,15 @@ body {
   }
 }
 
+// Background gradiente para login
+.bg-gradient-to-br {
+  background: linear-gradient(135deg, var(--mat-sys-surface-variant), var(--mat-sys-surface-bright));
+}
+
+.dark-theme .bg-gradient-to-br {
+  background: linear-gradient(135deg, var(--mat-sys-surface-dim), var(--mat-sys-surface-container-low));
+}
+
 // Scrollbar personalizada moderna
 ::-webkit-scrollbar {
   width: 8px;

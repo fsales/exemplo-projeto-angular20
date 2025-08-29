@@ -1,6 +1,6 @@
-<mat-toolbar class="shadow-lg backdrop-blur-md">
+<mat-toolbar>
   <button matIconButton
-          class="mr-3 hover:scale-110 transition-transform duration-200"
+          class="mr-3 hover:scale-110"
           aria-label="Menu"
           (click)="drawer.toggle()">
     <mat-icon>menu</mat-icon>
@@ -15,12 +15,11 @@
 
   <!-- Theme toggle com animação suave -->
   <button matIconButton
-          class="hover:scale-110 transition-all duration-300 rounded-full"
+          class="hover:scale-110"
           [attr.aria-label]="'Alternar para tema ' + (isDarkTheme() ? 'claro' : 'escuro')"
           (click)="onThemeToggle()"
           [matTooltip]="getThemeLabel()">
-    <mat-icon class="transition-transform duration-500"
-              [class.rotate-180]="isDarkTheme()">
+    <mat-icon [class.rotate-180]="isDarkTheme()">
       {{ themeIcon() }}
     </mat-icon>
   </button>
@@ -53,7 +52,7 @@
 
         <div class="flex flex-col gap-3 mb-6">
           <button mat-stroked-button
-                  class="theme-option !justify-start !px-4 !py-3 !rounded-xl transition-all duration-200"
+                  class="theme-option"
                   [class.active]="currentTheme() === 'light'"
                   (click)="onThemeChange('light')">
             <div class="flex items-center gap-3 w-full">
@@ -63,7 +62,7 @@
           </button>
 
           <button mat-stroked-button
-                  class="theme-option !justify-start !px-4 !py-3 !rounded-xl transition-all duration-200"
+                  class="theme-option"
                   [class.active]="currentTheme() === 'dark'"
                   (click)="onThemeChange('dark')">
             <div class="flex items-center gap-3 w-full">
@@ -73,7 +72,7 @@
           </button>
 
           <button mat-stroked-button
-                  class="theme-option !justify-start !px-4 !py-3 !rounded-xl transition-all duration-200"
+                  class="theme-option"
                   [class.active]="isAutoTheme()"
                   (click)="onThemeChange('auto')">
             <div class="flex items-center gap-3 w-full">
@@ -103,7 +102,7 @@
 
       <button mat-raised-button
               color="primary"
-              class="!w-full !rounded-xl"
+              class="w-full"
               (click)="showFiller = !showFiller">
         <mat-icon class="mr-2">{{ showFiller ? 'expand_less' : 'expand_more' }}</mat-icon>
         {{ showFiller ? 'Ocultar' : 'Mostrar' }} Recursos
@@ -115,16 +114,16 @@
   <div class="min-h-screen p-3 sm:p-4 md:p-6 lg:p-8 max-w-7xl mx-auto">
     <!-- Card principal em destaque -->
     <div class="mb-6 md:mb-8">
-      <mat-card class="modern-card fade-in-up transition-all duration-300 ease-out hover:-translate-y-0.5 !rounded-2xl shadow-lg hover:shadow-xl" appearance="outlined">
-        <mat-card-header class="!pb-4 !px-4 sm:!px-6 !pt-4 sm:!pt-6">
-          <div mat-card-avatar class="modern-avatar !w-12 !h-12 sm:!w-14 sm:!h-14 !rounded-full !flex !items-center !justify-center shadow-lg">
-            <mat-icon class="!text-lg sm:!text-xl">pets</mat-icon>
+      <mat-card class="modern-card fade-in-up hover:-translate-y-0.5" appearance="outlined">
+        <mat-card-header>
+          <div mat-card-avatar class="modern-avatar">
+            <mat-icon>pets</mat-icon>
           </div>
-          <mat-card-title class="!text-xl sm:!text-2xl !font-bold !m-0 !mt-1">Shiba Inu</mat-card-title>
-          <mat-card-subtitle class="!text-sm sm:!text-base !mt-1">Raça Canina Premium • Designer Dog</mat-card-subtitle>
+          <mat-card-title>Shiba Inu</mat-card-title>
+          <mat-card-subtitle>Raça Canina Premium • Designer Dog</mat-card-subtitle>
         </mat-card-header>
 
-        <mat-card-content class="!pt-0 !px-4 sm:!px-6 !pb-6 sm:!pb-8">
+        <mat-card-content>
           <p class="card-description text-sm sm:text-base leading-relaxed mb-4 sm:mb-6">
             O Shiba Inu é a menor das seis raças originais e distintas de cães spitz do Japão.
             Um cão pequeno e ágil que lida muito bem com terrenos montanhosos, o Shiba Inu foi
@@ -134,40 +133,40 @@
           <!-- Características organizadas com Tailwind -->
           <div class="mb-4 sm:mb-6">
             <div class="flex items-center gap-2 mb-3 sm:mb-4">
-              <mat-icon class="!text-base sm:!text-lg">star</mat-icon>
+              <mat-icon>star</mat-icon>
               <h3 class="font-semibold text-base sm:text-lg m-0">Características</h3>
             </div>
 
             <!-- Info chips usando apenas Tailwind para layout -->
             <div class="flex flex-wrap gap-4 sm:gap-6">
-              <span class="info-chip px-4 py-2 sm:px-5 sm:py-3 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 hover:scale-105">
+              <span class="info-chip px-4 py-2 sm:px-5 sm:py-3 rounded-full text-xs sm:text-sm font-medium hover:scale-105">
                 🐕 Porte Pequeno
               </span>
-              <span class="info-chip px-4 py-2 sm:px-5 sm:py-3 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 hover:scale-105">
+              <span class="info-chip px-4 py-2 sm:px-5 sm:py-3 rounded-full text-xs sm:text-sm font-medium hover:scale-105">
                 🧠 Inteligente
               </span>
-              <span class="info-chip px-4 py-2 sm:px-5 sm:py-3 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 hover:scale-105">
+              <span class="info-chip px-4 py-2 sm:px-5 sm:py-3 rounded-full text-xs sm:text-sm font-medium hover:scale-105">
                 ⚡ Ativo
               </span>
-              <span class="info-chip px-4 py-2 sm:px-5 sm:py-3 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 hover:scale-105">
+              <span class="info-chip px-4 py-2 sm:px-5 sm:py-3 rounded-full text-xs sm:text-sm font-medium hover:scale-105">
                 🇯🇵 Japonês
               </span>
             </div>
           </div>
         </mat-card-content>
 
-        <mat-card-actions class="!px-4 sm:!px-6 !pb-4 sm:!pb-6 !pt-4 sm:!pt-6">
+        <mat-card-actions>
           <div class="flex flex-col sm:flex-row gap-8 sm:gap-12 w-full">
             <button mat-fab extended
                     color="primary"
-                    class="!flex-1 !rounded-2xl !py-4 !px-8 transition-all duration-200 hover:scale-105">
-              <mat-icon class="!mr-4">favorite</mat-icon>
+                    class="flex-1 hover:scale-105">
+              <mat-icon>favorite</mat-icon>
               Favoritar
             </button>
             <button mat-fab extended
                     color="accent"
-                    class="!flex-1 !rounded-2xl !py-4 !px-8 transition-all duration-200 hover:scale-105">
-              <mat-icon class="!mr-4">share</mat-icon>
+                    class="flex-1 hover:scale-105">
+              <mat-icon>share</mat-icon>
               Compartilhar
             </button>
           </div>
@@ -178,15 +177,15 @@
     <!-- Grid dos cards secundários responsivo -->
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
       <!-- Card de demonstração de tema -->
-      <mat-card class="theme-demo-card fade-in-up !rounded-2xl shadow-md hover:shadow-lg transition-all duration-300" appearance="outlined">
-        <mat-card-header class="!pb-4 !px-4 sm:!px-6 !pt-4 sm:!pt-6">
+      <mat-card class="theme-demo-card fade-in-up" appearance="outlined">
+        <mat-card-header>
           <div class="flex items-center gap-3 w-full">
-            <mat-icon class="!text-lg sm:!text-xl">palette</mat-icon>
+            <mat-icon>palette</mat-icon>
             <div class="flex-1">
-              <mat-card-title class="!text-base sm:!text-lg !font-bold !m-0">
+              <mat-card-title>
                 🎨 Tema: {{ getThemeLabel() }}
               </mat-card-title>
-              <mat-card-subtitle class="!text-xs sm:!text-sm !mt-1">
+              <mat-card-subtitle>
                 @if (isAutoTheme()) {
                   Seguindo preferência do sistema
                 } @else {
@@ -197,7 +196,7 @@
           </div>
         </mat-card-header>
 
-        <mat-card-content class="!pt-0 !px-4 sm:!px-6">
+        <mat-card-content>
           <p class="leading-relaxed mb-4 sm:mb-6 text-xs sm:text-sm">
             Este card demonstra as cores do tema atual.
             @if (isDarkTheme()) {
@@ -211,13 +210,13 @@
           <div>
             <h4 class="font-semibold text-xs uppercase tracking-wide opacity-70 mb-3">PALETA DE CORES</h4>
             <div class="grid grid-cols-3 gap-2 sm:gap-3">
-              <div class="color-swatch primary relative cursor-pointer transition-transform duration-200 hover:scale-105 !rounded-xl h-12 sm:h-16 flex items-center justify-center shadow-sm">
+              <div class="color-swatch primary relative cursor-pointer hover:scale-105 h-12 sm:h-16 flex items-center justify-center">
                 <span class="font-semibold text-xs drop-shadow-sm">Primária</span>
               </div>
-              <div class="color-swatch secondary relative cursor-pointer transition-transform duration-200 hover:scale-105 !rounded-xl h-12 sm:h-16 flex items-center justify-center shadow-sm">
+              <div class="color-swatch secondary relative cursor-pointer hover:scale-105 h-12 sm:h-16 flex items-center justify-center">
                 <span class="font-semibold text-xs drop-shadow-sm">Secundária</span>
               </div>
-              <div class="color-swatch tertiary relative cursor-pointer transition-transform duration-200 hover:scale-105 !rounded-xl h-12 sm:h-16 flex items-center justify-center shadow-sm">
+              <div class="color-swatch tertiary relative cursor-pointer hover:scale-105 h-12 sm:h-16 flex items-center justify-center">
                 <span class="font-semibold text-xs drop-shadow-sm">Terciária</span>
               </div>
             </div>
@@ -226,15 +225,15 @@
       </mat-card>
 
       <!-- Card de métricas simplificado -->
-      <mat-card class="fade-in-up !rounded-2xl shadow-md hover:shadow-lg transition-all duration-300" appearance="outlined">
-        <mat-card-header class="!pb-4 !px-4 sm:!px-6 !pt-4 sm:!pt-6">
+      <mat-card class="fade-in-up" appearance="outlined">
+        <mat-card-header>
           <div class="flex items-center gap-3 w-full">
-            <mat-icon class="!text-lg sm:!text-xl">analytics</mat-icon>
-            <mat-card-title class="!text-base sm:!text-lg !font-bold !m-0">Design Metrics</mat-card-title>
+            <mat-icon>analytics</mat-icon>
+            <mat-card-title>Design Metrics</mat-card-title>
           </div>
         </mat-card-header>
 
-        <mat-card-content class="!pt-0 !px-4 sm:!px-6">
+        <mat-card-content>
           <!-- Grid de métricas responsivo usando apenas Tailwind -->
           <div class="grid grid-cols-2 gap-2 sm:gap-3">
             <div class="text-center p-3 sm:p-4 rounded-xl border border-gray-200 dark:border-gray-700">
