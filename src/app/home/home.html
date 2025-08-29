@@ -1,64 +1,174 @@
 <mat-toolbar>
-  <button matIconButton class="example-icon" aria-label="Example icon-button with menu icon" (click)="drawer.toggle()">
+  <button matIconButton class="example-icon" aria-label="Menu" (click)="drawer.toggle()">
     <mat-icon>menu</mat-icon>
   </button>
-  <span>My App</span>
+  <span>App Moderno</span>
   <span class="example-spacer"></span>
+
+  <!-- Seletor de tema aprimorado -->
   <mat-form-field appearance="outline" class="theme-selector">
-    <mat-label>Theme</mat-label>
-    <mat-select [(value)]="selectedTheme" (selectionChange)="onThemeChange($event.value)">
+    <mat-label>Tema</mat-label>
+    <mat-select [value]="currentTheme()" (selectionChange)="onThemeChange($event.value)">
       <mat-option value="light">
         <mat-icon>light_mode</mat-icon>
-        Light
+        Claro
       </mat-option>
       <mat-option value="dark">
         <mat-icon>dark_mode</mat-icon>
-        Dark
+        Escuro
+      </mat-option>
+      <mat-option value="auto">
+        <mat-icon>brightness_auto</mat-icon>
+        Automático
       </mat-option>
     </mat-select>
   </mat-form-field>
-  <!-- <button matIconButton class="example-icon" aria-label="Example icon-button with share icon">
-    <mat-icon>share</mat-icon>
-  </button> -->
+
+  <!-- Botão toggle rápido -->
+  <button matIconButton
+          class="theme-toggle"
+          [attr.aria-label]="'Alternar para tema ' + (isDarkTheme() ? 'claro' : 'escuro')"
+          (click)="onThemeToggle()"
+          [matTooltip]="getThemeLabel()">
+    <mat-icon>{{ themeIcon() }}</mat-icon>
+  </button>
 </mat-toolbar>
 
 
 <mat-drawer-container class="example-container" autosize>
   <mat-drawer #drawer class="example-sidenav" mode="push">
-    <p>Auto-resizing sidenav</p>
-    @if (showFiller) {
-    <p>Lorem, ipsum dolor sit amet consectetur.</p>
-    }
-    <button (click)="showFiller = !showFiller" matButton="elevated">Toggle extra text</button>
+    <div class="drawer-header">
+      <mat-icon class="drawer-logo">palette</mat-icon>
+      <h3>Design System</h3>
+    </div>
+
+    <div class="drawer-content">
+      <h4>🎨 Configurações de Tema</h4>
+      <p>Personalize a aparência da aplicação:</p>
+
+      <div class="theme-options">
+        <button mat-stroked-button
+                class="theme-option"
+                [class.active]="currentTheme() === 'light'"
+                (click)="onThemeChange('light')">
+          <mat-icon>light_mode</mat-icon>
+          Tema Claro
+        </button>
+
+        <button mat-stroked-button
+                class="theme-option"
+                [class.active]="currentTheme() === 'dark'"
+                (click)="onThemeChange('dark')">
+          <mat-icon>dark_mode</mat-icon>
+          Tema Escuro
+        </button>
+
+        <button mat-stroked-button
+                class="theme-option"
+                [class.active]="isAutoTheme()"
+                (click)="onThemeChange('auto')">
+          <mat-icon>brightness_auto</mat-icon>
+          Automático
+        </button>
+      </div>
+
+      @if (showFiller) {
+        <div class="extra-content">
+          <h4>🚀 Recursos Modernos</h4>
+          <ul>
+            <li>Material Design 3</li>
+            <li>Cores vibrantes</li>
+            <li>Transições suaves</li>
+            <li>Sistema de temas reativo</li>
+            <li>Preferência do sistema</li>
+          </ul>
+        </div>
+      }
+
+      <button mat-raised-button
+              color="primary"
+              class="toggle-button"
+              (click)="showFiller = !showFiller">
+        <mat-icon>{{ showFiller ? 'expand_less' : 'expand_more' }}</mat-icon>
+        {{ showFiller ? 'Ocultar' : 'Mostrar' }} Detalhes
+      </button>
+    </div>
   </mat-drawer>
 
   <div class="example-sidenav-content">
-    <mat-card class="example-card" appearance="outlined">
+    <!-- Card principal com design moderno -->
+    <mat-card class="example-card modern-card" appearance="outlined">
       <mat-card-header>
-        <div mat-card-avatar class="example-header-image"></div>
+        <div mat-card-avatar class="modern-avatar">
+          <mat-icon>pets</mat-icon>
+        </div>
         <mat-card-title>Shiba Inu</mat-card-title>
-        <mat-card-subtitle>Dog Breed</mat-card-subtitle>
+        <mat-card-subtitle>Raça Canina • Designer Dog</mat-card-subtitle>
       </mat-card-header>
-      <!-- <img
-        mat-card-image
-        src="https://material.angular.dev/assets/img/examples/shiba2.jpg"
-        alt="Photo of a Shiba Inu"
-      /> -->
+
       <mat-card-content>
-        <p>
-          The Shiba Inu is the smallest of the six original and distinct spitz breeds of dog from
-          Japan. A small, agile dog that copes very well with mountainous terrain, the Shiba Inu was
-          originally bred for hunting.
+        <p class="card-description">
+          O Shiba Inu é a menor das seis raças originais e distintas de cães spitz do Japão.
+          Um cão pequeno e ágil que lida muito bem com terrenos montanhosos, o Shiba Inu foi
+          originalmente criado para caça.
         </p>
+
+        <!-- Chips de informação -->
+        <div class="info-chips">
+          <span class="info-chip">🏔️ Montanhas</span>
+          <span class="info-chip">🎯 Caça</span>
+          <span class="info-chip">🇯🇵 Japão</span>
+        </div>
       </mat-card-content>
-      <mat-card-actions>
-        <button  matButton="filled">LIKE</button>
-        <button matButton="filled">SHARE</button>
+
+      <mat-card-actions align="end">
+        <button mat-fab extended color="primary" class="modern-action-btn">
+          <mat-icon>favorite</mat-icon>
+          Curtir
+        </button>
+        <button mat-fab extended color="accent" class="modern-action-btn">
+          <mat-icon>share</mat-icon>
+          Compartilhar
+        </button>
       </mat-card-actions>
     </mat-card>
 
-    <!-- <mat-card class="demo-inline-calendar-card">
-      <mat-calendar [(selected)]="selected"></mat-calendar>
-    </mat-card> -->
+    <!-- Card de demonstração de tema -->
+    <mat-card class="theme-demo-card" appearance="outlined">
+      <mat-card-header>
+        <mat-card-title>🎨 Tema Atual: {{ getThemeLabel() }}</mat-card-title>
+        <mat-card-subtitle>
+          @if (isAutoTheme()) {
+            Seguindo preferência do sistema
+          } @else {
+            Definido manualmente
+          }
+        </mat-card-subtitle>
+      </mat-card-header>
+
+      <mat-card-content>
+        <p>
+          Este card demonstra as cores do tema atual.
+          @if (isDarkTheme()) {
+            Você está usando o tema escuro com paleta roxa moderna.
+          } @else {
+            Você está usando o tema claro com paleta azul vibrante.
+          }
+        </p>
+
+        <!-- Demonstração de cores -->
+        <div class="color-demo">
+          <div class="color-swatch primary">
+            <span>Primária</span>
+          </div>
+          <div class="color-swatch secondary">
+            <span>Secundária</span>
+          </div>
+          <div class="color-swatch tertiary">
+            <span>Terciária</span>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
   </div>
 </mat-drawer-container>

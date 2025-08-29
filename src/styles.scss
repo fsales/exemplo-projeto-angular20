@@ -2,40 +2,45 @@
 @use 'sass:map' as map;
 
 // ==================================================
-// styles.scss — configuração de tema (Angular Material v20)
-// Melhores práticas SCSS: seções claras, comentários em PT-BR,
-// e configuração sobrescrevível via `!default`.
+// styles.scss — configuração de tema moderna (Angular Material v20)
+// Material Design 3 com cores vibrantes e modernas
 // ==================================================
 
-// Mapa de temas: fonte única de verdade. Marcado com `!default`
-// para permitir que outros arquivos sobrescrevam sem editar este arquivo.
+// --------------------------------------------------
+// Paletas de cores personalizadas modernas
+// --------------------------------------------------
+
+// Angular Material 20 usa paletas predefinidas
+// Usando as paletas modernas do Material Design 3
+
+// Mapa de temas modernos com paletas predefinidas do Angular Material 20
 $themes: (
   light: (
     type: light,
-    primary: mat.$violet-palette,
-    tertiary: mat.$orange-palette,
+    primary: mat.$azure-palette,
+    tertiary: mat.$green-palette,
     density: 0,
   ),
   dark: (
     type: dark,
-    primary: mat.$orange-palette,
-    tertiary: mat.$violet-palette,
+    primary: mat.$violet-palette,
+    tertiary: mat.$red-palette,
     density: -1,
   ),
- ) !default;
+) !default;
 // ------------------
 // Helpers / mixins
 // ------------------
 
 // Gera as CSS system variables (tipografia, density e variáveis de cor)
-// para um escopo. Não altera componentes — apenas cria as variáveis.
-@mixin theme-system($type, $primary, $tertiary, $density) {
+// para um escopo usando paletas predefinidas do Angular Material 20.
+@mixin theme-system($type, $primary-palette, $tertiary-palette, $density) {
   @include mat.theme((
     color: (
-      primary: $primary,
-      tertiary: $tertiary,
+      primary: $primary-palette,
+      tertiary: $tertiary-palette,
       theme-type: $type,
-       use-system-variables: true,
+      use-system-variables: true,
     ),
     // Tipografia e density do Material (padrão do projeto)
     typography: Roboto,
@@ -43,26 +48,26 @@ $themes: (
   ));
 }
 
-// Aplica um escopo de tema completo.
+// Aplica um escopo de tema completo usando paletas predefinidas.
 // - define `color-scheme` (útil para controles nativos/scrollbars)
 // - aplica as system variables via `theme-system`
 // - inclui as cores dos componentes com `mat.all-component-colors`
-@mixin apply-theme-scope($theme, $type, $primary, $tertiary, $density: 0) {
+@mixin apply-theme-scope($theme, $type, $primary-palette, $tertiary-palette, $density: 0) {
   @if $type == dark {
     color-scheme: dark;
   } @else {
     color-scheme: light;
   }
 
-  @include theme-system($type, $primary, $tertiary, $density);
+  @include theme-system($type, $primary-palette, $tertiary-palette, $density);
   @include mat.all-component-colors($theme);
 }
 
 // --------------------------------------------------
 // Geração de objetos de tema a partir do mapa $themes
 // --------------------------------------------------
-// Geramos os objetos esperados pelo helpers do Angular Material
-// (mat.define-theme -> objeto usado por mat.all-component-colors/themes).
+// Geramos os objetos esperados pelos helpers do Angular Material
+// usando paletas predefinidas do Material Design 3
 $theme-objects: ();
 @each $name, $cfg in $themes {
   $theme-obj: mat.define-theme((
@@ -100,43 +105,186 @@ $light-cfg: map.get($themes, light);
   );
 }
 
-/* --------------------------------------------------
-   Estilos padrão do app (usa as CSS variables do Material)
-   - serve como fallback visual antes de um escopo de tema ser aplicado
-   - recomenda-se manter essas regras no topo do CSS global
-   -------------------------------------------------- */
-html, body {
-  height: 100%;
-}
-/* Body styles moved after theme scopes to ensure correct cascade */
-
 // --------------------------------------------------
 // Aplica cada escopo de tema conforme o mapa $themes
-// O loop evita duplicação e mantém configuração em um único lugar.
+// usando as paletas predefinidas do Angular Material 20
 // --------------------------------------------------
 @each $name, $cfg in $themes {
   $theme-object: map.get($theme-objects, $name);
-  $primary: map.get($cfg, primary);
-  $tertiary: map.get($cfg, tertiary);
+  $primary-palette: map.get($cfg, primary);
+  $tertiary-palette: map.get($cfg, tertiary);
   $density: map.get($cfg, density);
 
   .#{$name}-theme {
-    @include apply-theme-scope($theme-object, $name, $primary, $tertiary, $density);
+    @include apply-theme-scope($theme-object, $name, $primary-palette, $tertiary-palette, $density);
   }
 }
 
 /* --------------------------------------------------
+   Estilos padrão do app modernos (usa as CSS variables do Material)
+   - Inclui gradientes sutis e elevações modernas
+   - Typography melhorada para legibilidade
+   -------------------------------------------------- */
+html, body {
+  height: 100%;
+  scroll-behavior: smooth;
+}
+
+/* --------------------------------------------------
    Garantir que o body use as system variables do Material
-   por ordem de cascata (sem !important). Colocado após
-   a geração dos escopos de tema para prevalecer.
+   com melhorias visuais modernas
    -------------------------------------------------- */
 body {
-  //color-scheme: light;
- // background-color: var(--mat-sys-surface);
   color: var(--mat-sys-on-surface);
   font: var(--mat-sys-body-medium);
-  font-family: Roboto, "Helvetica Neue", sans-serif;
-  margin: 0; // reset do browser
+  font-family: 'Inter', 'Roboto', "Helvetica Neue", sans-serif;
+  margin: 0;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+              color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+// --------------------------------------------------
+// Melhorias visuais modernas para componentes
+// --------------------------------------------------
+
+// Cards com elevação moderna e bordas suaves
+.mat-mdc-card {
+  border-radius: 16px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05),
+              0 2px 4px rgba(0, 0, 0, 0.08) !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12),
+                0 4px 8px rgba(0, 0, 0, 0.08) !important;
+  }
+}
+
+// Botões com cantos mais arredondados e transições suaves
+.mat-mdc-button,
+.mat-mdc-raised-button,
+.mat-mdc-unelevated-button,
+.mat-mdc-outlined-button {
+  border-radius: 12px !important;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+
+  &:hover {
+    transform: translateY(-1px);
+  }
+}
+
+// Form fields com aparência moderna
+.mat-mdc-form-field {
+  .mdc-text-field {
+    border-radius: 12px !important;
+  }
+
+  &.mat-form-field-appearance-outline {
+    .mdc-notched-outline {
+      border-radius: 12px !important;
+    }
+  }
+}
+
+// Toolbar com gradiente sutil
+.mat-mdc-toolbar {
+  background: linear-gradient(135deg,
+    var(--mat-sys-primary) 0%,
+    var(--mat-sys-primary-container) 100%) !important;
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--mat-sys-outline-variant);
+}
+
+// Drawer com bordas modernas
+.mat-mdc-drawer {
+  border-radius: 0 16px 16px 0 !important;
+  border-right: 1px solid var(--mat-sys-outline-variant);
+}
+
+// Select dropdown com cantos arredondados
+.mat-mdc-select-panel {
+  border-radius: 12px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12),
+              0 4px 8px rgba(0, 0, 0, 0.08) !important;
+}
+
+// Melhorias para o tema escuro
+.dark-theme {
+  body {
+    background: linear-gradient(135deg,
+      var(--mat-sys-surface) 0%,
+      var(--mat-sys-surface-variant) 100%);
+  }
+
+  .mat-mdc-card {
+    background: var(--mat-sys-surface-container) !important;
+    border: 1px solid var(--mat-sys-outline-variant);
+  }
+
+  .mat-mdc-toolbar {
+    background: linear-gradient(135deg,
+      var(--mat-sys-surface-container) 0%,
+      var(--mat-sys-surface-container-high) 100%) !important;
+  }
+}
+
+// Melhorias para o tema claro
+.light-theme {
+  body {
+    background: linear-gradient(135deg,
+      #ffffff 0%,
+      #f8fafc 100%);
+  }
+
+  .mat-mdc-card {
+    background: rgba(255, 255, 255, 0.9) !important;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    backdrop-filter: blur(10px);
+  }
+}
+
+// Scrollbar personalizada moderna
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--mat-sys-surface-variant);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--mat-sys-outline);
+  border-radius: 4px;
+  transition: background 0.2s ease;
+
+  &:hover {
+    background: var(--mat-sys-primary);
+  }
+}
+
+// Animações de entrada suaves
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mat-mdc-card,
+.mat-mdc-form-field {
+  animation: fadeInUp 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 
