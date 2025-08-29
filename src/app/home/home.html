@@ -1,13 +1,13 @@
-<mat-toolbar>
-  <button matIconButton class="example-icon" aria-label="Menu" (click)="drawer.toggle()">
+<mat-toolbar class="shadow-lg backdrop-blur-md">
+  <button matIconButton class="mr-2 hover:scale-105 transition-transform duration-200" aria-label="Menu" (click)="drawer.toggle()">
     <mat-icon>menu</mat-icon>
   </button>
-  <span>App Moderno</span>
-  <span class="example-spacer"></span>
+  <span class="text-lg font-semibold">App Moderno</span>
+  <div class="flex-1"></div>
 
   <!-- Botão toggle rápido -->
   <button matIconButton
-          class="theme-toggle"
+          class="ml-2 hover:scale-105 transition-all duration-300 rounded-full"
           [attr.aria-label]="'Alternar para tema ' + (isDarkTheme() ? 'claro' : 'escuro')"
           (click)="onThemeToggle()"
           [matTooltip]="getThemeLabel()">
@@ -16,98 +16,98 @@
 </mat-toolbar>
 
 
-<mat-drawer-container class="example-container" autosize>
-  <mat-drawer #drawer class="example-sidenav" mode="push">
-    <div class="drawer-header">
-      <mat-icon class="drawer-logo">palette</mat-icon>
-      <h3>Design System</h3>
+<mat-drawer-container class="h-[calc(100vh-64px)] relative" autosize>
+  <mat-drawer #drawer class="w-72 p-0" mode="push">
+    <div class="p-6 flex items-center gap-3 drawer-header">
+      <mat-icon class="text-3xl w-7 h-7">palette</mat-icon>
+      <h3 class="m-0 font-semibold">Design System</h3>
     </div>
 
-    <div class="drawer-content">
-      <h4>🎨 Configurações de Tema</h4>
-      <p>Personalize a aparência da aplicação:</p>
+    <div class="p-6">
+      <h4 class="m-0 mb-3 font-semibold">🎨 Configurações de Tema</h4>
+      <p class="mb-5 leading-relaxed">Personalize a aparência da aplicação:</p>
 
-      <div class="theme-options">
+      <div class="flex flex-col gap-2 mb-6">
         <button mat-stroked-button
-                class="theme-option"
+                class="theme-option !justify-start !px-4 !py-3 !rounded-xl transition-all duration-200"
                 [class.active]="currentTheme() === 'light'"
                 (click)="onThemeChange('light')">
-          <mat-icon>light_mode</mat-icon>
+          <mat-icon class="mr-2">light_mode</mat-icon>
           Tema Claro
         </button>
 
         <button mat-stroked-button
-                class="theme-option"
+                class="theme-option !justify-start !px-4 !py-3 !rounded-xl transition-all duration-200"
                 [class.active]="currentTheme() === 'dark'"
                 (click)="onThemeChange('dark')">
-          <mat-icon>dark_mode</mat-icon>
+          <mat-icon class="mr-2">dark_mode</mat-icon>
           Tema Escuro
         </button>
 
         <button mat-stroked-button
-                class="theme-option"
+                class="theme-option !justify-start !px-4 !py-3 !rounded-xl transition-all duration-200"
                 [class.active]="isAutoTheme()"
                 (click)="onThemeChange('auto')">
-          <mat-icon>brightness_auto</mat-icon>
+          <mat-icon class="mr-2">brightness_auto</mat-icon>
           Automático
         </button>
       </div>
 
       @if (showFiller) {
-        <div class="extra-content">
-          <h4>🚀 Recursos Modernos</h4>
-          <ul>
-            <li>Material Design 3</li>
-            <li>Cores vibrantes</li>
-            <li>Transições suaves</li>
-            <li>Sistema de temas reativo</li>
-            <li>Preferência do sistema</li>
+        <div class="my-5 extra-content">
+          <h4 class="font-semibold mb-3">🚀 Recursos Modernos</h4>
+          <ul class="pl-5">
+            <li class="mb-1 leading-relaxed">Material Design 3</li>
+            <li class="mb-1 leading-relaxed">Cores vibrantes</li>
+            <li class="mb-1 leading-relaxed">Transições suaves</li>
+            <li class="mb-1 leading-relaxed">Sistema de temas reativo</li>
+            <li class="mb-1 leading-relaxed">Preferência do sistema</li>
           </ul>
         </div>
       }
 
       <button mat-raised-button
               color="primary"
-              class="toggle-button"
+              class="!w-full !mt-4 !rounded-xl"
               (click)="showFiller = !showFiller">
-        <mat-icon>{{ showFiller ? 'expand_less' : 'expand_more' }}</mat-icon>
+        <mat-icon class="mr-2">{{ showFiller ? 'expand_less' : 'expand_more' }}</mat-icon>
         {{ showFiller ? 'Ocultar' : 'Mostrar' }} Detalhes
       </button>
     </div>
   </mat-drawer>
 
-  <div class="example-sidenav-content">
+  <div class="p-6 flex flex-col gap-6 max-w-4xl mx-auto">
     <!-- Card principal com design moderno -->
-    <mat-card class="example-card modern-card" appearance="outlined">
-      <mat-card-header>
-        <div mat-card-avatar class="modern-avatar">
-          <mat-icon>pets</mat-icon>
+    <mat-card class="modern-card !backdrop-blur-xl !rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-1" appearance="outlined">
+      <mat-card-header class="pb-4">
+        <div mat-card-avatar class="modern-avatar !flex !items-center !justify-center !rounded-full">
+          <mat-icon class="!text-2xl !w-6 !h-6">pets</mat-icon>
         </div>
-        <mat-card-title>Shiba Inu</mat-card-title>
+        <mat-card-title class="!text-xl !font-bold">Shiba Inu</mat-card-title>
         <mat-card-subtitle>Raça Canina • Designer Dog</mat-card-subtitle>
       </mat-card-header>
 
-      <mat-card-content>
-        <p class="card-description">
+      <mat-card-content class="space-y-4">
+        <p class="card-description leading-relaxed mb-4">
           O Shiba Inu é a menor das seis raças originais e distintas de cães spitz do Japão.
           Um cão pequeno e ágil que lida muito bem com terrenos montanhosos, o Shiba Inu foi
           originalmente criado para caça.
         </p>
 
         <!-- Chips de informação -->
-        <div class="info-chips">
-          <span class="info-chip">🏔️ Montanhas</span>
-          <span class="info-chip">🎯 Caça</span>
-          <span class="info-chip">🇯🇵 Japão</span>
+        <div class="info-chips flex gap-2 flex-wrap my-4">
+          <span class="info-chip px-3 py-1 rounded-full text-sm font-medium">🏔️ Montanhas</span>
+          <span class="info-chip px-3 py-1 rounded-full text-sm font-medium">🎯 Caça</span>
+          <span class="info-chip px-3 py-1 rounded-full text-sm font-medium">🇯🇵 Japão</span>
         </div>
       </mat-card-content>
 
-      <mat-card-actions align="end">
-        <button mat-fab extended color="primary" class="modern-action-btn">
+      <mat-card-actions align="end" class="!p-4 !gap-2">
+        <button mat-fab extended color="primary" class="modern-action-btn !mr-2 !mb-2 hover:!scale-105 transition-transform duration-200">
           <mat-icon>favorite</mat-icon>
           Curtir
         </button>
-        <button mat-fab extended color="accent" class="modern-action-btn">
+        <button mat-fab extended color="accent" class="modern-action-btn !mr-0 !mb-2 hover:!scale-105 transition-transform duration-200">
           <mat-icon>share</mat-icon>
           Compartilhar
         </button>
@@ -115,9 +115,9 @@
     </mat-card>
 
     <!-- Card de demonstração de tema -->
-    <mat-card class="theme-demo-card" appearance="outlined">
-      <mat-card-header>
-        <mat-card-title>🎨 Tema Atual: {{ getThemeLabel() }}</mat-card-title>
+    <mat-card class="theme-demo-card !backdrop-blur-xl !rounded-2xl shadow-lg" appearance="outlined">
+      <mat-card-header class="pb-4">
+        <mat-card-title class="!text-lg !font-bold">🎨 Tema Atual: {{ getThemeLabel() }}</mat-card-title>
         <mat-card-subtitle>
           @if (isAutoTheme()) {
             Seguindo preferência do sistema
@@ -127,8 +127,8 @@
         </mat-card-subtitle>
       </mat-card-header>
 
-      <mat-card-content>
-        <p>
+      <mat-card-content class="space-y-4">
+        <p class="leading-relaxed">
           Este card demonstra as cores do tema atual.
           @if (isDarkTheme()) {
             Você está usando o tema escuro com paleta roxa moderna.
@@ -138,15 +138,18 @@
         </p>
 
         <!-- Demonstração de cores -->
-        <div class="color-demo">
-          <div class="color-swatch primary">
-            <span>Primária</span>
+        <div class="color-demo flex gap-3 mt-4 flex-wrap">
+          <div class="color-swatch primary flex-1 min-w-20 h-16 rounded-xl flex items-center justify-center text-white font-semibold text-xs text-center relative overflow-hidden hover:scale-105 transition-transform duration-200 cursor-pointer shadow-lg">
+            <span class="relative z-10">Primária</span>
+            <div class="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent"></div>
           </div>
-          <div class="color-swatch secondary">
-            <span>Secundária</span>
+          <div class="color-swatch secondary flex-1 min-w-20 h-16 rounded-xl flex items-center justify-center text-white font-semibold text-xs text-center relative overflow-hidden hover:scale-105 transition-transform duration-200 cursor-pointer shadow-lg">
+            <span class="relative z-10">Secundária</span>
+            <div class="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent"></div>
           </div>
-          <div class="color-swatch tertiary">
-            <span>Terciária</span>
+          <div class="color-swatch tertiary flex-1 min-w-20 h-16 rounded-xl flex items-center justify-center text-white font-semibold text-xs text-center relative overflow-hidden hover:scale-105 transition-transform duration-200 cursor-pointer shadow-lg">
+            <span class="relative z-10">Terciária</span>
+            <div class="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent"></div>
           </div>
         </div>
       </mat-card-content>

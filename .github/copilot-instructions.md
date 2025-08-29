@@ -38,3 +38,47 @@ You are an expert in TypeScript, Angular, Angular Material, and scalable web app
 - Angular 20.2.1
 - Angular Material 20.2.1
 
+## Styling Architecture - Hybrid Approach
+This project uses a hybrid approach combining Angular Material 20 and Tailwind CSS for optimal performance and maintainability.
+
+### Angular Material 20 (Responsável por):
+- **Theme system and color management**: Use Material Design 3 tokens
+  ```scss
+  // ✅ Colors and themes
+  background: var(--mat-sys-primary);
+  color: var(--mat-sys-on-surface);
+  border: 1px solid var(--mat-sys-outline-variant);
+  ```
+- **Component theming**: All Material components (mat-toolbar, mat-card, mat-drawer, mat-button)
+- **Semantic color roles**: primary, secondary, tertiary, error, warning, success
+- **Dark/light theme switching**: Automatic system preference support
+- **Accessibility compliance**: WCAG AA standards through Material Design 3
+
+### Tailwind CSS (Responsável por):
+- **Layout and spacing**: Flexbox, Grid, padding, margins, gaps
+  ```html
+  <!-- ✅ Layout and spacing -->
+  class="p-6 flex flex-col gap-6 max-w-4xl mx-auto"
+  ```
+- **Responsive design**: Breakpoints and mobile-first approach
+  ```html
+  <!-- ✅ Responsive utilities -->
+  class="w-72 md:w-80 lg:w-96"
+  ```
+- **Interactive states and transitions**: Hover effects, animations, transforms
+  ```html
+  <!-- ✅ Interactions and transitions -->
+  class="hover:scale-105 transition-all duration-300"
+  ```
+- **Visual utilities**: Border radius, shadows, backdrop blur, opacity
+  ```html
+  <!-- ✅ Visual utilities -->
+  class="rounded-xl shadow-xl backdrop-blur-xl"
+  ```
+
+### Implementation Guidelines:
+- **DO NOT override Angular Material colors with Tailwind**: Let Material handle the color system
+- **DO use Tailwind for layout**: Spacing, flexbox, grid, positioning
+- **DO combine both**: `class="modern-card !rounded-xl shadow-lg"` (Material class + Tailwind utilities)
+- **DO use `!important` prefix** when Tailwind needs to override Material: `!bg-white`, `!p-4`
+
