@@ -133,6 +133,7 @@ html, body {
 }
 
 body {
+  background-color: var(--mat-sys-background);
   color: var(--mat-sys-on-surface);
   font: var(--mat-sys-body-medium);
   font-family: 'Inter', 'Roboto', "Helvetica Neue", sans-serif;
