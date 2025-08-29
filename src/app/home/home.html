@@ -1,6 +1,6 @@
 <mat-toolbar>
   <button matIconButton
-          class="mr-3 hover:scale-110"
+          class="mr-3"
           aria-label="Menu"
           (click)="drawer.toggle()">
     <mat-icon>menu</mat-icon>
@@ -15,7 +15,6 @@
 
   <!-- Theme toggle com animação suave -->
   <button matIconButton
-          class="hover:scale-110"
           [attr.aria-label]="'Alternar para tema ' + (isDarkTheme() ? 'claro' : 'escuro')"
           (click)="onThemeToggle()"
           [matTooltip]="getThemeLabel()">
@@ -55,8 +54,8 @@
                   class="theme-option"
                   [class.active]="currentTheme() === 'light'"
                   (click)="onThemeChange('light')">
-            <div class="flex items-center gap-3 w-full">
-              <mat-icon class="mr-2">light_mode</mat-icon>
+            <div class="flex items-center gap-3">
+              <mat-icon>light_mode</mat-icon>
               <span>Tema Claro</span>
             </div>
           </button>
@@ -65,8 +64,8 @@
                   class="theme-option"
                   [class.active]="currentTheme() === 'dark'"
                   (click)="onThemeChange('dark')">
-            <div class="flex items-center gap-3 w-full">
-              <mat-icon class="mr-2">dark_mode</mat-icon>
+            <div class="flex items-center gap-3">
+              <mat-icon>dark_mode</mat-icon>
               <span>Tema Escuro</span>
             </div>
           </button>
@@ -75,8 +74,8 @@
                   class="theme-option"
                   [class.active]="isAutoTheme()"
                   (click)="onThemeChange('auto')">
-            <div class="flex items-center gap-3 w-full">
-              <mat-icon class="mr-2">brightness_auto</mat-icon>
+            <div class="flex items-center gap-3">
+              <mat-icon>brightness_auto</mat-icon>
               <span>Automático</span>
             </div>
           </button>
@@ -104,7 +103,7 @@
               color="primary"
               class="w-full"
               (click)="showFiller = !showFiller">
-        <mat-icon class="mr-2">{{ showFiller ? 'expand_less' : 'expand_more' }}</mat-icon>
+        <mat-icon>{{ showFiller ? 'expand_less' : 'expand_more' }}</mat-icon>
         {{ showFiller ? 'Ocultar' : 'Mostrar' }} Recursos
       </button>
     </div>
@@ -139,16 +138,16 @@
 
             <!-- Info chips usando apenas Tailwind para layout -->
             <div class="flex flex-wrap gap-4 sm:gap-6">
-              <span class="info-chip px-4 py-2 sm:px-5 sm:py-3 rounded-full text-xs sm:text-sm font-medium hover:scale-105">
+              <span class="info-chip px-4 py-2 sm:px-5 sm:py-3 rounded-full text-xs sm:text-sm font-medium">
                 🐕 Porte Pequeno
               </span>
-              <span class="info-chip px-4 py-2 sm:px-5 sm:py-3 rounded-full text-xs sm:text-sm font-medium hover:scale-105">
+              <span class="info-chip px-4 py-2 sm:px-5 sm:py-3 rounded-full text-xs sm:text-sm font-medium">
                 🧠 Inteligente
               </span>
-              <span class="info-chip px-4 py-2 sm:px-5 sm:py-3 rounded-full text-xs sm:text-sm font-medium hover:scale-105">
+              <span class="info-chip px-4 py-2 sm:px-5 sm:py-3 rounded-full text-xs sm:text-sm font-medium">
                 ⚡ Ativo
               </span>
-              <span class="info-chip px-4 py-2 sm:px-5 sm:py-3 rounded-full text-xs sm:text-sm font-medium hover:scale-105">
+              <span class="info-chip px-4 py-2 sm:px-5 sm:py-3 rounded-full text-xs sm:text-sm font-medium">
                 🇯🇵 Japonês
               </span>
             </div>
@@ -159,13 +158,13 @@
           <div class="flex flex-col sm:flex-row gap-8 sm:gap-12 w-full">
             <button mat-fab extended
                     color="primary"
-                    class="flex-1 hover:scale-105">
+                    class="flex-1">
               <mat-icon>favorite</mat-icon>
               Favoritar
             </button>
             <button mat-fab extended
                     color="accent"
-                    class="flex-1 hover:scale-105">
+                    class="flex-1">
               <mat-icon>share</mat-icon>
               Compartilhar
             </button>
@@ -210,13 +209,13 @@
           <div>
             <h4 class="font-semibold text-xs uppercase tracking-wide opacity-70 mb-3">PALETA DE CORES</h4>
             <div class="grid grid-cols-3 gap-2 sm:gap-3">
-              <div class="color-swatch primary relative cursor-pointer hover:scale-105 h-12 sm:h-16 flex items-center justify-center">
+              <div class="color-swatch primary relative cursor-pointer h-12 sm:h-16 flex items-center justify-center">
                 <span class="font-semibold text-xs drop-shadow-sm">Primária</span>
               </div>
-              <div class="color-swatch secondary relative cursor-pointer hover:scale-105 h-12 sm:h-16 flex items-center justify-center">
+              <div class="color-swatch secondary relative cursor-pointer h-12 sm:h-16 flex items-center justify-center">
                 <span class="font-semibold text-xs drop-shadow-sm">Secundária</span>
               </div>
-              <div class="color-swatch tertiary relative cursor-pointer hover:scale-105 h-12 sm:h-16 flex items-center justify-center">
+              <div class="color-swatch tertiary relative cursor-pointer h-12 sm:h-16 flex items-center justify-center">
                 <span class="font-semibold text-xs drop-shadow-sm">Terciária</span>
               </div>
             </div>

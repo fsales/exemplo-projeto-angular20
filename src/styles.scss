@@ -187,6 +187,7 @@ body {
   &:hover {
     background-color: var(--mat-sys-tertiary-container);
     color: var(--mat-sys-on-tertiary-container);
+    transform: scale(1.05);
   }
 }
 
@@ -197,6 +198,12 @@ body {
 }
 
 .color-swatch {
+  transition: transform 0.2s ease;
+
+  &:hover {
+    transform: scale(1.05);
+  }
+
   &.primary {
     background: var(--mat-sys-primary);
   }

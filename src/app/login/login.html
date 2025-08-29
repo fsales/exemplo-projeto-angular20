@@ -4,11 +4,11 @@
   <mat-card class="modern-card fade-in-up w-full max-w-lg" appearance="outlined">
     <!-- Header do card -->
     <mat-card-header class="text-center">
-      <div class="w-full flex flex-col items-center gap-6">
+      <div class="flex flex-col items-center gap-6">
         <div class="modern-avatar">
           <mat-icon>account_circle</mat-icon>
         </div>
-        <div class="text-center">
+        <div>
           <mat-card-title>Login</mat-card-title>
           <mat-card-subtitle>Acesse sua conta</mat-card-subtitle>
         </div>
@@ -39,7 +39,7 @@
                  type="password"
                  formControlName="password"
                  placeholder="Digite sua senha">
-          <mat-icon matSuffix class="cursor-pointer hover:opacity-70">visibility_off</mat-icon>
+          <mat-icon matSuffix class="cursor-pointer">visibility_off</mat-icon>
           @if (isFieldInvalid('password')) {
             <mat-error>{{getPasswordErrorMessage()}}</mat-error>
           }
@@ -60,13 +60,13 @@
 
     <!-- Footer opcional para links adicionais -->
     <mat-card-actions class="text-center">
-      <div class="w-full space-y-4">
-        <button mat-button class="hover:scale-105">
+      <div class="space-y-4">
+        <button mat-button>
           Esqueceu sua senha?
         </button>
         <div class="text-sm opacity-70">
           Não tem conta?
-          <button mat-button class="hover:underline">
+          <button mat-button>
             Cadastre-se aqui
           </button>
         </div>
