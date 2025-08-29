@@ -123,8 +123,8 @@ $light-cfg: map.get($themes, light);
 }
 
 // --------------------------------------------------
-// Estilos globais minimalistas com Tailwind CSS
-// Mantendo apenas configurações essenciais do Angular Material
+// Estilos globais com componentes reutilizáveis
+// Angular Material + Tailwind CSS híbrido
 // --------------------------------------------------
 
 html, body {
@@ -144,7 +144,152 @@ body {
               color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-// Scrollbar personalizada moderna (CSS tradicional)
+// --------------------------------------------------
+// Componentes globais reutilizáveis
+// --------------------------------------------------
+
+// Cards modernos - usado em toda aplicação
+.modern-card {
+  background: var(--mat-sys-surface-container-low);
+  border: 1px solid var(--mat-sys-outline-variant);
+
+  &:hover {
+    box-shadow: 0 8px 25px -8px rgba(0, 0, 0, 0.1);
+  }
+
+  .mat-mdc-card-title {
+    color: var(--mat-sys-on-surface);
+  }
+
+  .mat-mdc-card-subtitle {
+    color: var(--mat-sys-on-surface-variant);
+  }
+
+  .card-description {
+    color: var(--mat-sys-on-surface-variant);
+  }
+}
+
+// Avatar moderno - reutilizável
+.modern-avatar {
+  background: linear-gradient(135deg,
+    var(--mat-sys-tertiary) 0%,
+    var(--mat-sys-tertiary-container) 100%);
+  color: var(--mat-sys-on-tertiary);
+}
+
+// Chips informativos - reutilizáveis
+.info-chip {
+  background-color: var(--mat-sys-secondary-container);
+  color: var(--mat-sys-on-secondary-container);
+  border: 1px solid var(--mat-sys-outline-variant);
+
+  &:hover {
+    background-color: var(--mat-sys-tertiary-container);
+    color: var(--mat-sys-on-tertiary-container);
+  }
+}
+
+// Cards de demonstração de tema - reutilizáveis
+.theme-demo-card {
+  background: var(--mat-sys-surface-container-low);
+  border: 1px solid var(--mat-sys-outline-variant);
+}
+
+.color-swatch {
+  &.primary {
+    background: var(--mat-sys-primary);
+  }
+
+  &.secondary {
+    background: var(--mat-sys-secondary);
+  }
+
+  &.tertiary {
+    background: var(--mat-sys-tertiary);
+  }
+
+  span {
+    color: var(--mat-sys-on-primary);
+  }
+}
+
+// Header de drawer padrão - reutilizável
+.drawer-header {
+  background: linear-gradient(135deg,
+    var(--mat-sys-primary) 0%,
+    var(--mat-sys-primary-container) 100%);
+  color: var(--mat-sys-on-primary);
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+    animation: shimmer 3s infinite;
+  }
+}
+
+// Botões de opção de tema - reutilizáveis
+.theme-option {
+  &.active {
+    background-color: var(--mat-sys-primary-container);
+    color: var(--mat-sys-on-primary-container);
+    border-color: var(--mat-sys-primary);
+  }
+}
+
+// --------------------------------------------------
+// Responsividade global do Angular Material
+// --------------------------------------------------
+@media (max-width: 768px) {
+  .mat-drawer {
+    width: 280px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .mat-drawer {
+    width: 240px !important;
+  }
+}
+
+// --------------------------------------------------
+// Animações globais reutilizáveis
+// --------------------------------------------------
+@keyframes shimmer {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Classe utilitária para animação fadeInUp
+.fade-in-up {
+  animation: fadeInUp 0.5s ease-out;
+
+  &:nth-child(2) {
+    animation-delay: 0.1s;
+  }
+
+  &:nth-child(3) {
+    animation-delay: 0.2s;
+  }
+}
+
+// Scrollbar personalizada moderna
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
