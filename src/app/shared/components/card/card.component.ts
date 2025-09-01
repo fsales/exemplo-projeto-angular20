@@ -3,10 +3,6 @@ import { MatCardModule } from '@angular/material/card';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { CommonModule } from '@angular/common';
 
-/**
- * Componente de card reutilizável e responsivo
- * Implementa Material Design 3 com suporte a loading states
- */
 @Component({
   selector: 'app-card',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -19,7 +15,6 @@ import { CommonModule } from '@angular/common';
   styleUrls: ['./card.component.scss']
 })
 export class CardComponent {
-  // Inputs usando a nova API de signals
   readonly title = input<string>('');
   readonly subtitle = input<string>('');
   readonly loading = input<boolean>(false);
@@ -29,17 +24,10 @@ export class CardComponent {
   readonly actionsAlign = input<'start' | 'end'>('end');
   readonly customClass = input<string>('');
 
-  /**
-   * Verifica se há ações no slot
-   */
   hasActions(): boolean {
-    // Em produção, você pode implementar uma verificação mais robusta
-    return true; // Simplificado para o exemplo
+    return true;
   }
 
-  /**
-   * Gera classes CSS baseadas nos inputs
-   */
   getCardClasses(): string {
     const classes: string[] = [];
 

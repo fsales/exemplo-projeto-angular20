@@ -10,11 +10,8 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatCardModule } from '@angular/material/card';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { CommonModule } from '@angular/common';
+import { AuthService } from '../../../core/services/auth.service';
 
-/**
- * Componente de Login moderno com integração ao AuthService
- * Usa signals para estado reativo e formulários reativos para validação
- */
 @Component({
   selector: 'app-login',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -35,14 +32,16 @@ export class Login {
   private readonly fb = inject(FormBuilder);
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly authService = inject(AuthService);
 
   loginForm!: FormGroup;
 
-  // State signals locais
   readonly hidePassword = signal(true);
   readonly emailError = signal('');
   readonly passwordError = signal('');
-  readonly isLoading = signal(false);
+
+  // Usando o estado do AuthService para loading
+  readonly isLoading = this.authService.isLoading;
 
   constructor() {
     this.initializeForm();
@@ -111,14 +110,22 @@ export class Login {
    */
   async login(): Promise<void> {
     if (this.loginForm.valid) {
-      this.isLoading.set(true);
+      const { email, password } = this.loginForm.value;
 
-      // Simula login
-      setTimeout(() => {
-        localStorage.setItem('isLoggedIn', 'true');
-        this.isLoading.set(false);
-        this.router.navigate(['/dashboard']);
-      }, 1000);
+      try {
+        const success = await this.authService.login({ email, password });
+
+        if (success) {
+          this.router.navigate(['/dashboard']);
+        } else {
+          this.emailError.set('Credenciais inválidas');
+          this.passwordError.set('Credenciais inválidas');
+        }
+      } catch (error) {
+        console.error('Erro durante o login:', error);
+        this.emailError.set('Erro interno. Tente novamente.');
+        this.passwordError.set('Erro interno. Tente novamente.');
+      }
     } else {
       this.markAllFieldsAsTouched();
     }
@@ -134,7 +141,9 @@ export class Login {
    * Limpa erros de autenticação (versão simplificada)
    */
   clearAuthError(): void {
-    // Implementar quando AuthService estiver disponível
+    this.authService.clearError();
+    this.emailError.set('');
+    this.passwordError.set('');
   }
 
   getEmailErrorMessage(): string {

@@ -1,12 +1,8 @@
-// CSS otimizado - Angular Material primeiro, depois Tailwind
-
-// Override necessário para item ativo (Angular Material)
 .mat-mdc-list-item.active-item {
   background: var(--mat-sys-primary-container) !important;
   color: var(--mat-sys-on-primary-container) !important;
 }
 
-// Sidebar header - usando apenas tokens Material
 .sidebar-header h2 {
   color: var(--mat-sys-primary);
 }

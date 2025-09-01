@@ -1,8 +1,5 @@
-<!-- Container principal usando Tailwind -->
 <div class="min-h-screen flex items-center justify-center p-8">
-  <!-- Card de login -->
   <mat-card class="w-full max-w-md p-8">
-    <!-- Header do card -->
     <mat-card-header class="text-center mb-8">
       <div mat-card-avatar class="text-5xl w-16 h-16 mx-auto mb-4 flex items-center justify-center">
         <mat-icon class="text-3xl w-8 h-8">account_circle</mat-icon>
@@ -11,10 +8,8 @@
       <mat-card-subtitle>Acesse sua conta</mat-card-subtitle>
     </mat-card-header>
 
-    <!-- Conteúdo do formulário -->
     <mat-card-content>
       <form [formGroup]="loginForm" (ngSubmit)="login()">
-        <!-- Campo de e-mail -->
         <mat-form-field appearance="fill" class="w-full mb-4">
           <mat-label>E-mail</mat-label>
           <input matInput
@@ -26,7 +21,6 @@
           }
         </mat-form-field>
 
-        <!-- Campo de senha -->
         <mat-form-field appearance="fill" class="w-full mb-4">
           <mat-label>Senha</mat-label>
           <input matInput
@@ -42,7 +36,6 @@
           }
         </mat-form-field>
 
-        <!-- Botão de login -->
         <button mat-raised-button
                 color="primary"
                 type="submit"
@@ -58,7 +51,6 @@
       </form>
     </mat-card-content>
 
-    <!-- Footer com links -->
     <mat-card-actions>
       <div class="flex flex-col gap-4 w-full">
         <button mat-button color="primary" class="w-full">

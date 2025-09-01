@@ -1,11 +1,7 @@
-// CSS otimizado - Angular Material primeiro, depois Tailwind
-
-// Host necessário para componente
 :host {
   display: block;
 }
 
-// Loading overlay funcional - necessário para componente
 .loading-overlay {
   position: absolute;
   inset: 0;

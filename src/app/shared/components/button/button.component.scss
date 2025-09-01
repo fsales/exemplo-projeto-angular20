@@ -1,11 +1,7 @@
-// CSS simplificado - usando Tailwind para espaçamento
-
-// Host display (necessário para componente)
 :host {
   display: inline-block;
 }
 
-// Spinner inline (específico do Angular Material)
 mat-spinner {
   display: inline-block;
 }
