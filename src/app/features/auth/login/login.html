@@ -1,11 +1,11 @@
-<!-- Container principal simplificado -->
-<div class="login-container">
+<!-- Container principal usando Tailwind -->
+<div class="min-h-screen flex items-center justify-center p-8">
   <!-- Card de login -->
-  <mat-card class="login-card">
+  <mat-card class="w-full max-w-md p-8">
     <!-- Header do card -->
-    <mat-card-header>
-      <div mat-card-avatar>
-        <mat-icon>account_circle</mat-icon>
+    <mat-card-header class="text-center mb-8">
+      <div mat-card-avatar class="text-5xl w-16 h-16 mx-auto mb-4 flex items-center justify-center">
+        <mat-icon class="text-3xl w-8 h-8">account_circle</mat-icon>
       </div>
       <mat-card-title>Login</mat-card-title>
       <mat-card-subtitle>Acesse sua conta</mat-card-subtitle>
@@ -15,7 +15,7 @@
     <mat-card-content>
       <form [formGroup]="loginForm" (ngSubmit)="login()">
         <!-- Campo de e-mail -->
-        <mat-form-field appearance="fill">
+        <mat-form-field appearance="fill" class="w-full mb-4">
           <mat-label>E-mail</mat-label>
           <input matInput
                  type="email"
@@ -27,7 +27,7 @@
         </mat-form-field>
 
         <!-- Campo de senha -->
-        <mat-form-field appearance="fill">
+        <mat-form-field appearance="fill" class="w-full mb-4">
           <mat-label>Senha</mat-label>
           <input matInput
                  [type]="hidePassword() ? 'password' : 'text'"
@@ -47,7 +47,7 @@
                 color="primary"
                 type="submit"
                 [disabled]="loginForm.invalid || isLoading()"
-                class="login-button">
+                class="w-full mt-4 py-3 flex items-center justify-center gap-2">
           @if (isLoading()) {
             <mat-spinner diameter="20"></mat-spinner>
           } @else {
@@ -60,12 +60,12 @@
 
     <!-- Footer com links -->
     <mat-card-actions>
-      <div class="login-actions">
-        <button mat-button color="primary">
+      <div class="flex flex-col gap-4 w-full">
+        <button mat-button color="primary" class="w-full">
           Esqueceu sua senha?
         </button>
 
-        <button mat-button color="accent">
+        <button mat-button color="accent" class="w-full">
           Cadastre-se
         </button>
       </div>
