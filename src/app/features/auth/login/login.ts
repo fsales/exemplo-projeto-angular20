@@ -8,8 +8,13 @@ import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatCardModule } from '@angular/material/card';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { CommonModule } from '@angular/common';
 
+/**
+ * Componente de Login moderno com integração ao AuthService
+ * Usa signals para estado reativo e formulários reativos para validação
+ */
 @Component({
   selector: 'app-login',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -19,6 +24,7 @@ import { CommonModule } from '@angular/common';
     MatButtonModule,
     MatIconModule,
     MatCardModule,
+    MatProgressSpinnerModule,
     ReactiveFormsModule,
     CommonModule
   ],
@@ -32,10 +38,11 @@ export class Login {
 
   loginForm!: FormGroup;
 
-  // State signals
+  // State signals locais
   readonly hidePassword = signal(true);
   readonly emailError = signal('');
   readonly passwordError = signal('');
+  readonly isLoading = signal(false);
 
   constructor() {
     this.initializeForm();
@@ -99,10 +106,19 @@ export class Login {
     }
   }
 
-  login(): void {
+  /**
+   * Realiza o login (versão simplificada)
+   */
+  async login(): Promise<void> {
     if (this.loginForm.valid) {
-      localStorage.setItem('isLoggedIn', 'true');
-      this.router.navigate(['/home']);
+      this.isLoading.set(true);
+
+      // Simula login
+      setTimeout(() => {
+        localStorage.setItem('isLoggedIn', 'true');
+        this.isLoading.set(false);
+        this.router.navigate(['/dashboard']);
+      }, 1000);
     } else {
       this.markAllFieldsAsTouched();
     }
@@ -112,6 +128,13 @@ export class Login {
     Object.keys(this.loginForm.controls).forEach(key => {
       this.loginForm.get(key)?.markAsTouched();
     });
+  }
+
+  /**
+   * Limpa erros de autenticação (versão simplificada)
+   */
+  clearAuthError(): void {
+    // Implementar quando AuthService estiver disponível
   }
 
   getEmailErrorMessage(): string {

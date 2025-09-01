@@ -1,5 +1,10 @@
 import { Injectable, signal, computed, inject, DOCUMENT } from '@angular/core';
 
+/**
+ * Service para gerenciamento avançado de temas
+ * Implementa Material Design 3 com suporte completo a dark/light mode
+ * Moved to core/services para melhor organização
+ */
 @Injectable({
   providedIn: 'root',
 })

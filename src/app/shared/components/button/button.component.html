@@ -1,0 +1,121 @@
+<ng-container [ngSwitch]="variant()">
+  <!-- Basic Button -->
+  <button
+    *ngSwitchCase="'basic'"
+    mat-button
+    [color]="color()"
+    [disabled]="disabled() || loading()"
+    [class]="getButtonClasses()"
+    (click)="handleClick()"
+    [attr.aria-label]="ariaLabel() || text()">
+    @if (loading()) {
+      <mat-spinner diameter="20" class="mr-2"></mat-spinner>
+    }
+    @if (icon() && !loading()) {
+      <mat-icon [fontIcon]="icon()" class="mr-2"></mat-icon>
+    }
+    {{ text() }}
+  </button>
+
+  <!-- Raised Button -->
+  <button
+    *ngSwitchCase="'raised'"
+    mat-raised-button
+    [color]="color()"
+    [disabled]="disabled() || loading()"
+    [class]="getButtonClasses()"
+    (click)="handleClick()"
+    [attr.aria-label]="ariaLabel() || text()">
+    @if (loading()) {
+      <mat-spinner diameter="20" class="mr-2"></mat-spinner>
+    }
+    @if (icon() && !loading()) {
+      <mat-icon [fontIcon]="icon()" class="mr-2"></mat-icon>
+    }
+    {{ text() }}
+  </button>
+
+  <!-- Stroked Button -->
+  <button
+    *ngSwitchCase="'stroked'"
+    mat-stroked-button
+    [color]="color()"
+    [disabled]="disabled() || loading()"
+    [class]="getButtonClasses()"
+    (click)="handleClick()"
+    [attr.aria-label]="ariaLabel() || text()">
+    @if (loading()) {
+      <mat-spinner diameter="20" class="mr-2"></mat-spinner>
+    }
+    @if (icon() && !loading()) {
+      <mat-icon [fontIcon]="icon()" class="mr-2"></mat-icon>
+    }
+    {{ text() }}
+  </button>
+
+  <!-- Flat Button -->
+  <button
+    *ngSwitchCase="'flat'"
+    mat-flat-button
+    [color]="color()"
+    [disabled]="disabled() || loading()"
+    [class]="getButtonClasses()"
+    (click)="handleClick()"
+    [attr.aria-label]="ariaLabel() || text()">
+    @if (loading()) {
+      <mat-spinner diameter="20" class="mr-2"></mat-spinner>
+    }
+    @if (icon() && !loading()) {
+      <mat-icon [fontIcon]="icon()" class="mr-2"></mat-icon>
+    }
+    {{ text() }}
+  </button>
+
+  <!-- Icon Button -->
+  <button
+    *ngSwitchCase="'icon'"
+    mat-icon-button
+    [color]="color()"
+    [disabled]="disabled() || loading()"
+    [class]="getButtonClasses()"
+    (click)="handleClick()"
+    [attr.aria-label]="ariaLabel() || icon()">
+    @if (loading()) {
+      <mat-spinner diameter="20"></mat-spinner>
+    } @else {
+      <mat-icon [fontIcon]="icon()"></mat-icon>
+    }
+  </button>
+
+  <!-- FAB Button -->
+  <button
+    *ngSwitchCase="'fab'"
+    mat-fab
+    [color]="color()"
+    [disabled]="disabled() || loading()"
+    [class]="getButtonClasses()"
+    (click)="handleClick()"
+    [attr.aria-label]="ariaLabel() || icon()">
+    @if (loading()) {
+      <mat-spinner diameter="20"></mat-spinner>
+    } @else {
+      <mat-icon [fontIcon]="icon()"></mat-icon>
+    }
+  </button>
+
+  <!-- Mini FAB Button -->
+  <button
+    *ngSwitchDefault
+    mat-mini-fab
+    [color]="color()"
+    [disabled]="disabled() || loading()"
+    [class]="getButtonClasses()"
+    (click)="handleClick()"
+    [attr.aria-label]="ariaLabel() || icon()">
+    @if (loading()) {
+      <mat-spinner diameter="16"></mat-spinner>
+    } @else {
+      <mat-icon [fontIcon]="icon()"></mat-icon>
+    }
+  </button>
+</ng-container>

@@ -1,0 +1,139 @@
+<!-- Conteúdo principal simplificado sem drawer -->
+<div class="min-h-full p-3 sm:p-4 md:p-6 lg:p-8 max-w-7xl mx-auto">
+  <!-- Card principal em destaque -->
+  <div class="mb-6 md:mb-8">
+    <mat-card class="modern-card fade-in-up hover:-translate-y-0.5" appearance="outlined">
+      <mat-card-header>
+        <div mat-card-avatar class="modern-avatar">
+          <mat-icon>pets</mat-icon>
+        </div>
+        <mat-card-title>Shiba Inu</mat-card-title>
+        <mat-card-subtitle>Raça Canina Premium • Designer Dog</mat-card-subtitle>
+      </mat-card-header>
+
+      <mat-card-content>
+        <p class="card-description text-sm sm:text-base leading-relaxed mb-4 sm:mb-6">
+          O Shiba Inu é a menor das seis raças originais e distintas de cães spitz do Japão.
+          Um cão pequeno e ágil que lida muito bem com terrenos montanhosos, o Shiba Inu foi
+          originalmente criado para caça.
+        </p>
+
+        <!-- Características organizadas com Tailwind -->
+        <div class="mb-4 sm:mb-6">
+          <div class="flex items-center gap-2 mb-3 sm:mb-4">
+            <mat-icon>star</mat-icon>
+            <h3 class="font-semibold text-base sm:text-lg m-0">Características</h3>
+          </div>
+
+          <!-- Info chips usando Mat-Chip nativo do Angular Material -->
+          <mat-chip-set>
+            <mat-chip>🐕 Porte Pequeno</mat-chip>
+            <mat-chip>🧠 Inteligente</mat-chip>
+            <mat-chip>⚡ Ativo</mat-chip>
+            <mat-chip>🇯🇵 Japonês</mat-chip>
+          </mat-chip-set>
+        </div>
+      </mat-card-content>
+
+      <mat-card-actions>
+        <div class="flex flex-col sm:flex-row gap-8 sm:gap-12 w-full">
+          <button mat-fab extended
+                  color="primary"
+                  class="flex-1">
+            <mat-icon>favorite</mat-icon>
+            Favoritar
+          </button>
+          <button mat-fab extended
+                  color="accent"
+                  class="flex-1">
+            <mat-icon>share</mat-icon>
+            Compartilhar
+          </button>
+        </div>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+
+  <!-- Grid dos cards secundários responsivo -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
+    <!-- Card de demonstração de tema -->
+    <mat-card class="theme-demo-card fade-in-up" appearance="outlined">
+      <mat-card-header>
+        <div class="flex items-center gap-3 w-full">
+          <mat-icon>palette</mat-icon>
+          <div class="flex-1">
+            <mat-card-title>
+              🎨 Tema: {{ getThemeLabel() }}
+            </mat-card-title>
+            <mat-card-subtitle>
+              @if (isAutoTheme()) {
+                Seguindo preferência do sistema
+              } @else {
+                Configuração manual
+              }
+            </mat-card-subtitle>
+          </div>
+        </div>
+      </mat-card-header>
+
+      <mat-card-content>
+        <p class="leading-relaxed mb-4 sm:mb-6 text-xs sm:text-sm">
+          Este card demonstra as cores do tema atual.
+          @if (isDarkTheme()) {
+            Você está usando o tema escuro com paleta roxa moderna.
+          } @else {
+            Você está usando o tema claro com paleta azul vibrante.
+          }
+        </p>
+
+        <!-- Paleta de cores usando Tailwind para layout -->
+        <div>
+          <h4 class="font-semibold text-xs uppercase tracking-wide opacity-70 mb-3">PALETA DE CORES</h4>
+          <div class="grid grid-cols-3 gap-2 sm:gap-3">
+            <div class="color-swatch primary relative cursor-pointer h-12 sm:h-16 flex items-center justify-center">
+              <span class="font-semibold text-xs drop-shadow-sm">Primária</span>
+            </div>
+            <div class="color-swatch secondary relative cursor-pointer h-12 sm:h-16 flex items-center justify-center">
+              <span class="font-semibold text-xs drop-shadow-sm">Secundária</span>
+            </div>
+            <div class="color-swatch tertiary relative cursor-pointer h-12 sm:h-16 flex items-center justify-center">
+              <span class="font-semibold text-xs drop-shadow-sm">Terciária</span>
+            </div>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Card de métricas simplificado -->
+    <mat-card class="fade-in-up" appearance="outlined">
+      <mat-card-header>
+        <div class="flex items-center gap-3 w-full">
+          <mat-icon>analytics</mat-icon>
+          <mat-card-title>Design Metrics</mat-card-title>
+        </div>
+      </mat-card-header>
+
+      <mat-card-content>
+        <!-- Grid de métricas responsivo usando apenas Tailwind -->
+        <div class="grid grid-cols-2 gap-2 sm:gap-3">
+          <div class="text-center p-3 sm:p-4 rounded-xl border border-gray-200 dark:border-gray-700">
+            <div class="text-lg sm:text-xl font-bold">98%</div>
+            <div class="text-xs opacity-70 mt-1">Acessibilidade</div>
+          </div>
+          <div class="text-center p-3 sm:p-4 rounded-xl border border-gray-200 dark:border-gray-700">
+            <div class="text-lg sm:text-xl font-bold">A+</div>
+            <div class="text-xs opacity-70 mt-1">Performance</div>
+          </div>
+          <div class="text-center p-3 sm:p-4 rounded-xl border border-gray-200 dark:border-gray-700">
+            <div class="text-lg sm:text-xl font-bold">100%</div>
+            <div class="text-xs opacity-70 mt-1">Material 3</div>
+          </div>
+          <div class="text-center p-3 sm:p-4 rounded-xl border border-gray-200 dark:border-gray-700">
+            <div class="text-lg sm:text-xl font-bold">0ms</div>
+            <div class="text-xs opacity-70 mt-1">Lag</div>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

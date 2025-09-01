@@ -1,0 +1,123 @@
+<div class="h-screen">
+  <mat-sidenav-container class="flex-1">
+    <!-- Sidebar -->
+    <mat-sidenav
+      #drawer
+      mode="side"
+      opened="false"
+      class="w-72 md:w-80">
+
+      <!-- Logo/Brand - usando Tailwind para layout -->
+      <div class="p-6 text-center sidebar-header">
+        <h2 class="m-0 text-2xl font-medium sidebar-header h2">Angular 20</h2>
+        <span class="text-xs version">v20.2.1</span>
+      </div>
+
+      <!-- Navigation Menu -->
+      <mat-nav-list>
+        <mat-list-item routerLink="/dashboard/home" routerLinkActive="active-item">
+          <mat-icon matListItemIcon>dashboard</mat-icon>
+          <span matListItemTitle>Dashboard</span>
+        </mat-list-item>
+      </mat-nav-list>
+
+      <!-- Theme Configuration Section - usando Tailwind para espaçamento -->
+      <div class="py-4 mt-4 theme-config-section">
+        <div class="flex items-center gap-3 mb-4 px-4">
+          <mat-icon>tune</mat-icon>
+          <h4 class="m-0 font-semibold text-lg">🎨 Configurações de Tema</h4>
+        </div>
+
+        <p class="text-sm leading-relaxed mb-5 px-4">
+          Personalize a aparência da aplicação:
+        </p>
+
+        <!-- Botões de tema - usando Tailwind para layout -->
+        <div class="flex flex-col gap-3 mb-6 px-4">
+          @for (theme of themeOptions; track theme.key) {
+            <button mat-flat-button
+                    [color]="isThemeActive(theme.key) ? 'primary' : undefined"
+                    (click)="onThemeChange(theme.key)"
+                    class="w-full">
+              <div class="flex items-center gap-3">
+                <mat-icon>{{ theme.icon }}</mat-icon>
+                <div class="text-left">
+                  <span>{{ theme.label }}</span>
+                  <div class="text-xs opacity-70">{{ theme.description }}</div>
+                </div>
+              </div>
+            </button>
+          }
+        </div>
+
+        @if (showFiller()) {
+          <div class="space-y-4 p-4 rounded-2xl border mx-4 bg-surface-variant">
+            <div class="flex items-center gap-3">
+              <mat-icon>rocket_launch</mat-icon>
+              <h4 class="font-semibold text-base">🚀 Recursos Modernos</h4>
+            </div>
+
+            <ul class="pl-5 space-y-2">
+              <li class="leading-relaxed">Material Design 3</li>
+              <li class="leading-relaxed">Cores vibrantes</li>
+              <li class="leading-relaxed">Transições suaves</li>
+              <li class="leading-relaxed">Sistema de temas reativo</li>
+              <li class="leading-relaxed">Preferência do sistema</li>
+            </ul>
+          </div>
+        }
+
+        <button mat-raised-button
+                color="primary"
+                class="mx-4 mt-4"
+                style="width: calc(100% - 32px);"
+                (click)="onFillerToggle()">
+          <mat-icon>{{ showFiller() ? 'expand_less' : 'expand_more' }}</mat-icon>
+          {{ showFiller() ? 'Ocultar' : 'Mostrar' }} Recursos
+        </button>
+      </div>
+    </mat-sidenav>
+
+    <!-- Main Content -->
+    <mat-sidenav-content>
+      <!-- Top Header - usando Angular Material + Tailwind para layout -->
+      <mat-toolbar class="sticky top-0 z-10">
+        <button
+          mat-icon-button
+          (click)="drawer.toggle()"
+          class="mr-4">
+          <mat-icon>menu</mat-icon>
+        </button>
+
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center">
+            <mat-icon>stars</mat-icon>
+          </div>
+          <div>
+            <span class="text-xl font-bold">Angular 20</span>
+            <div class="text-xs opacity-80">Design System v20.2.1</div>
+          </div>
+        </div>
+
+        <span class="flex-1"></span>
+
+        <button mat-icon-button
+                [attr.aria-label]="'Alternar tema'"
+                (click)="onThemeToggle()"
+                [matTooltip]="'Alternar tema'"
+                class="hover:bg-white/10 transition-all">
+          <mat-icon>brightness_6</mat-icon>
+        </button>
+
+        <button mat-icon-button class="hover:bg-white/10 transition-all">
+          <mat-icon>account_circle</mat-icon>
+        </button>
+      </mat-toolbar>
+
+      <!-- Page Content - usando Tailwind para espaçamento -->
+      <div class="p-6 min-h-[calc(100vh-64px)] bg-surface">
+        <router-outlet></router-outlet>
+      </div>
+    </mat-sidenav-content>
+  </mat-sidenav-container>
+</div>
