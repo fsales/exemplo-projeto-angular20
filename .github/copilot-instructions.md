@@ -82,3 +82,71 @@ This project uses a hybrid approach combining Angular Material 20 and Tailwind C
 - **DO combine both**: `class="modern-card !rounded-xl shadow-lg"` (Material class + Tailwind utilities)
 - **DO use `!important` prefix** when Tailwind needs to override Material: `!bg-white`, `!p-4`
 
+## Project Architecture - DDD Simplified
+This project follows a **Domain-Driven Design (DDD) simplified** architecture with **Feature Modules** using Angular 20 standalone components.
+
+### Directory Structure:
+```
+src/app/
+├── core/                    # 🔧 Core Layer - Fundamental functionality
+│   ├── guards/             # Route guards (auth, role-based)
+│   └── services/           # Global application services
+├── shared/                  # 🔄 Shared Layer - Reusable components
+│   ├── components/         # Reusable UI components
+│   ├── pipes/              # Custom pipes
+│   └── utils/              # Utilities and helpers
+├── features/               # 🎯 Features Layer - Domain modules
+│   ├── auth/              # Authentication domain
+│   ├── dashboard/         # Dashboard domain
+│   └── [domain]/          # Other business domains
+```
+
+### Architectural Layers:
+
+#### 1. Core Layer 🔧
+- **Purpose**: Fundamental functionality and global services
+- **Contains**: Guards, global services, interceptors
+- **Example**: AuthService with signals, route guards
+
+#### 2. Shared Layer 🔄
+- **Purpose**: Reusable components, pipes, and utilities
+- **Contains**: UI components, pipes, helper functions
+- **Example**: ButtonComponent, CardComponent, common pipes
+
+#### 3. Features Layer 🎯
+- **Purpose**: Business domain modules
+- **Contains**: Domain-specific components, services, models
+- **Example**: Auth module, Dashboard module, People module
+
+### Domain Organization:
+For new business domains (like "pessoas"), create:
+```
+features/pessoas/
+├── domain/
+│   ├── entities/           # Business entities
+│   └── repositories/       # Data access contracts
+├── infrastructure/
+│   └── services/           # External services, API calls
+└── presentation/
+    ├── list/               # List components
+    ├── form/               # Form components
+    └── detail/             # Detail view components
+```
+
+### Routing Strategy:
+- **Authentication routes**: `/auth/*` (protected by guestGuard)
+- **Dashboard routes**: `/dashboard/*` (protected by authGuard)
+- **Feature routes**: `/dashboard/{domain}/*` (inherit authGuard protection)
+
+Example for pessoas domain:
+- `/dashboard/pessoas` - List
+- `/dashboard/pessoas/novo` - Create
+- `/dashboard/pessoas/:id` - View
+- `/dashboard/pessoas/:id/editar` - Edit
+
+### State Management Patterns:
+- **Local state**: Use signals (`signal()`, `computed()`)
+- **Global state**: Injectable services with signals
+- **Form state**: Reactive forms with validation
+- **Async state**: Observables with async pipe
+
