@@ -1,22 +1,24 @@
-<div class="not-found-container">
-  <app-card title="Página não encontrada" customClass="not-found-card">
-    <div class="content">
-      <mat-icon class="large-icon">error_outline</mat-icon>
-      <h2>Oops! Página não encontrada</h2>
-      <p>A página que você está procurando não existe ou foi movida.</p>
+<div class="flex justify-center items-center min-h-screen p-6 bg-gradient-to-br from-blue-500 to-purple-600">
+  <app-card title="Página não encontrada" customClass="max-w-lg w-full">
+    <div class="text-center p-6">
+      <mat-icon class="large-icon text-7xl w-18 h-18 mb-4">error_outline</mat-icon>
+      <h2 class="my-4 text-2xl font-medium">Oops! Página não encontrada</h2>
+      <p class="mb-8 text-base leading-relaxed">A página que você está procurando não existe ou foi movida.</p>
 
-      <div class="actions">
+      <div class="flex gap-3 justify-center flex-wrap">
         <button
           mat-raised-button
           color="primary"
-          routerLink="/dashboard">
+          routerLink="/dashboard"
+          class="flex items-center gap-2">
           <mat-icon>home</mat-icon>
           Voltar ao início
         </button>
 
         <button
           mat-stroked-button
-          (click)="goBack()">
+          (click)="goBack()"
+          class="flex items-center gap-2">
           <mat-icon>arrow_back</mat-icon>
           Página anterior
         </button>

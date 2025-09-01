@@ -1,6 +1,6 @@
-<mat-card [class]="getCardClasses()" class="relative">
+<mat-card appearance="outlined" [class]="getCardClasses()" class="relative transition-all duration-300 !rounded-xl hover:shadow-lg hover:-translate-y-1">
   @if (loading()) {
-    <div class="loading-overlay flex items-center justify-center">
+    <div class="loading-overlay flex items-center justify-center !rounded-xl">
       <mat-spinner [diameter]="40"></mat-spinner>
     </div>
   }
